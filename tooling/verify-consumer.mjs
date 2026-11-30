@@ -92,6 +92,18 @@ writeFileSync(
   join(consumer, 'package.json'),
   JSON.stringify(manifest, null, 2),
 );
+// Keep the tested Expo SDK dependency graph when resolving the isolated consumer.
+// Workspace links are removed so only npm dependencies and the candidate tarball can resolve.
+const hostLock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8'));
+const lockedPackages = Object.fromEntries(
+  Object.entries(hostLock.packages).filter(([location, entry]) =>
+    location.startsWith('node_modules/') && !entry.link),
+);
+const { name, version, dependencies, devDependencies } = manifest;
+writeFileSync(join(consumer, 'package-lock.json'), JSON.stringify({
+  name, version, lockfileVersion: hostLock.lockfileVersion, requires: true,
+  packages: { '': { name, version, dependencies, devDependencies }, ...lockedPackages },
+}, null, 2));
 writeFileSync(
   join(consumer, 'metro.config.js'),
   "const { getDefaultConfig } = require('expo/metro-config');\nconst { withAngularNative } = require('@ng-native/metro/config.cjs');\nmodule.exports = withAngularNative(getDefaultConfig(__dirname));\n",
