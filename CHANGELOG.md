@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-beta.16 - 2026-12-02
+
+- Align with Angular Native 0.32.0 and accept patch releases in the 0.32.x series.
+- Retain the Expo SDK 57 application baseline.
+
 ## 0.1.0-beta.15 - 2026-12-01
 
 - Align with Angular Native 0.31.0 and accept patch releases in the 0.31.x series.
