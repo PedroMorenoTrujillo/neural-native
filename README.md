@@ -1,10 +1,12 @@
 # Neural Native
 
+[English](#install) · [Español](#español)
+
 **Native Angular components for iOS and Android.**
 
-Neural Native brings the Neural visual language to [Angular Native](https://ng-native.com): 64 mobile component entries, Angular signals, typed APIs, shared themes and modular imports.
+Neural Native brings the Neural visual language to [Angular Native](https://ng-native.com) with Angular signals, typed APIs, shared themes and modular imports.
 
-**Beta: `0.1.0-beta.17`.** APIs and framework compatibility may change before 1.0. Keep your Angular Native packages on the same release and commit your application lockfile.
+**Beta: `0.1.0-beta.18`.** APIs and framework compatibility may change before 1.0. Keep your Angular Native packages on the same release and commit your application lockfile.
 
 ## Documentation
 
@@ -182,7 +184,19 @@ Neural Native is maintained by Pedro Moreno Trujillo and shares its visual ident
 
 ## Español
 
-Neural Native ofrece componentes Angular nativos para iOS y Android. La beta.16 se instala con `npm install @neural-ui/native@beta` sobre una aplicación Angular Native 0.32.x. Para Angular Native 0.31.x, conserva beta.15. Para Angular Native 0.30.x, conserva beta.14. Para Angular Native 0.29.x, conserva beta.13. Para Angular Native 0.27.0, conserva beta.11; para 0.21.0, conserva beta.6. Si tu aplicación utiliza Angular Native 0.19.2, conserva beta.5; para Angular Native 0.18.2, conserva Neural Native 0.1.0-beta.2 hasta actualizar el framework. Los controles utilizan signals, un tema compartido e imports modulares; tu aplicación conserva el estado y decide cómo guardar los datos. Desde beta.5 puedes activar la respuesta háptica opcional, silenciar controles concretos y cambiar esa preferencia durante la ejecución.
+Neural Native ofrece componentes Angular nativos para iOS y Android. Usa **Angular Native 0.33.x**, Angular 22.2 o posterior dentro de 22.x y `react-native-svg@15.15.4`. Mantén alineados los paquetes `@ng-native/*` y conserva la configuración de Expo y Metro de la plantilla.
+
+```sh
+npx create-expo-app@latest mi-app-neural --template @ng-native/template@0.33.0
+cd mi-app-neural
+npm install @neural-ui/native@beta
+```
+
+En una aplicación existente con Angular Native 0.33.x basta el último comando. Si tu aplicación sigue en Angular Native 0.32.x, fija `@neural-ui/native@0.1.0-beta.16`. Consulta la [compatibilidad de esta beta](#compatibility) y la [guía del framework](https://ng-native.com/guide/getting-started).
+
+Para montar la primera pantalla, conserva el nombre exportado `App` e importa los controles en el componente standalone. El [ejemplo completo](#your-first-screen) muestra los imports, la plantilla y las señales que usa el formulario.
+
+Consulta la [documentación y los ejemplos](https://native.neuralui.org/es). La aplicación controla los datos y puede configurar el tema y la respuesta háptica.
 
 ## License
 
