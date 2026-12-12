@@ -1,5 +1,5 @@
 import { type Type } from '@angular/core';
-import {NativeCardDemo,NativeFormFieldDemo,NativePanelDemo,NativeTabsDemo,NativeModalDemo,NativeBottomSheetDemo,NativePopoverDemo,NativeStepperDemo,NativeToolbarDemo} from './slot-demos.js';
+import {NativeBreadcrumbDemo,NativeCommandDemo,NativeDashboardDemo,NativeCardDemo,NativeFormFieldDemo,NativePanelDemo,NativeTabsDemo,NativeModalDemo,NativeBottomSheetDemo,NativePopoverDemo,NativeStepperDemo,NativeToolbarDemo} from './slot-demos.js';
 import {
   NeuAccordionComponent,
   NeuAlertComponent,
@@ -57,6 +57,11 @@ import {
   NeuSwitchComponent,
 
   NeuTextareaComponent,
+  NeuPaginationComponent,
+  NeuDetailListComponent,
+  NeuTableComponent,
+  NeuSchedulerComponent,
+  NeuKanbanComponent,
   NeuTimelineComponent,
   NeuToastComponent,
   NeuToggleButtonGroupComponent,
@@ -896,5 +901,57 @@ export const NATIVE_DEMOS: readonly NativeDemo[] = [
       })),
       height: 360,
     },
+  },
+  {
+    entry: 'table', name: 'Table', component: NeuTableComponent,
+    inputs: {
+      columns: [
+        { key: 'name', label: 'Cliente', value: (row: { name: string }) => row.name },
+        { key: 'total', label: 'Importe', align: 'end', value: (row: { total: number }) => row.total },
+      ],
+      rows: [{ id: 'a', name: 'Nori', total: 1240 }, { id: 'b', name: 'Luna', total: 350 }],
+      ascendingLabel: 'Ascendente', descendingLabel: 'Descendente', emptyLabel: 'Sin resultados',
+    },
+  },
+  {
+    entry: 'scheduler', name: 'Scheduler', component: NeuSchedulerComponent,
+    inputs: {
+      date: '2026-12-09', locale: 'es', previousLabel: 'Semana anterior', nextLabel: 'Semana siguiente',
+      emptyLabel: 'Sin citas', events: [
+        { id: 'photo', date: '2026-12-09', start: '11:00', end: '12:00', title: 'Sesión de fotos' },
+        { id: 'review', date: '2026-12-10', start: '15:00', end: '16:00', title: 'Revisión' },
+      ],
+    },
+  },
+  {
+    entry: 'kanban', name: 'Kanban', component: NeuKanbanComponent,
+    inputs: {
+      columns: [{ id: 'open', label: 'Pendiente' }, { id: 'closed', label: 'Hecho' }],
+      cards: [{ id: 'art', column: 'open', title: 'Preparar portada' }],
+      moveLabel: 'Mover a', emptyLabel: 'Sin tareas', fullLabel: 'Completo',
+    },
+  },
+  { entry: 'dashboard-grid', name: 'Dashboard Grid', component: NativeDashboardDemo, inputs: {} },
+  {
+    entry: 'breadcrumb', name: 'Breadcrumb', component: NativeBreadcrumbDemo, inputs: {},
+  },
+  {
+    entry: 'pagination', name: 'Pagination', component: NeuPaginationComponent,
+    inputs: {
+      total: 70, pageSize: 10, pageLabel: 'Página', previousLabel: 'Página anterior',
+      nextLabel: 'Página siguiente', emptyLabel: 'Sin páginas',
+    },
+  },
+  {
+    entry: 'detail-list', name: 'Detail List', component: NeuDetailListComponent,
+    inputs: {
+      items: [
+        { id: 'ref', label: 'Reserva', value: 'R6Y8Q' }, { id: 'seat', label: 'Asiento', value: '14A' },
+        { id: 'date', label: 'Salida', value: '09:00' }, { id: 'fare', label: 'Tarifa', value: 'Flex' },
+      ],
+    },
+  },
+  {
+    entry: 'command-palette', name: 'Command Palette', component: NativeCommandDemo, inputs: {},
   },
 ];

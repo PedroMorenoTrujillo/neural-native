@@ -138,6 +138,11 @@ export class NativeCatalogueComponent {
       'query',
       'editing',
       'descending',
+      'date',
+      'selection',
+      'current',
+      'page',
+      'order',
     ]) {
       const field = instance[key];
       if (isSignal(field)) values[key] = field();

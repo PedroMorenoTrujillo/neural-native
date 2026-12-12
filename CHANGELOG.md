@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-beta.22 - 2026-12-12
+
+- Add Table, Scheduler, Kanban, Dashboard Grid, Breadcrumb, Pagination, Detail List and Command Palette with adaptive layouts for phones, tablets and desktop windows.
+- [See examples for all eight components](docs/adaptive.md).
+
 ## 0.1.0-beta.21 - 2026-12-12
 
 - Show field hints on Password and Inline Editor. Active errors replace the hint, including while Inline Editor is in read mode.

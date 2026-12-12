@@ -518,5 +518,69 @@
     "example": "<neu-virtual-list [height]=\"360\" />",
     "inputs": "items, disabled, estimatedItemHeight, height, emptyLabel",
     "outputs": "selected, endReached"
+  },
+  {
+    "entry": "table",
+    "name": "Table",
+    "symbol": "NeuTableComponent",
+    "example": "<neu-table [columns]=\"columns\" [rows]=\"orders\" [(selection)]=\"orderId\" />",
+    "inputs": "columns, rows, query, sort, selection, emptyLabel, ascendingLabel, descendingLabel",
+    "outputs": "selectionChange, sortChange, selected"
+  },
+  {
+    "entry": "scheduler",
+    "name": "Scheduler",
+    "symbol": "NeuSchedulerComponent",
+    "example": "<neu-scheduler [events]=\"events\" [(date)]=\"date\" [(selection)]=\"eventId\" />",
+    "inputs": "events, date, locale, firstDay, view, selection, previousLabel, nextLabel, emptyLabel",
+    "outputs": "dateChange, selectionChange, selected"
+  },
+  {
+    "entry": "kanban",
+    "name": "Kanban",
+    "symbol": "NeuKanbanComponent",
+    "example": "<neu-kanban [columns]=\"lanes\" [(cards)]=\"cards\" (cardMove)=\"moved($event)\" />",
+    "inputs": "columns, cards, current, readonly, moveLabel, emptyLabel, fullLabel",
+    "outputs": "cardsChange, currentChange, cardMove"
+  },
+  {
+    "entry": "dashboard-grid",
+    "name": "Dashboard Grid",
+    "symbol": "NeuDashboardGridComponent",
+    "example": "<neu-dashboard-grid [(order)]=\"order\" [editing]=\"true\"><ng-template neuDashboardTile=\"sales\" label=\"Sales\"><text>$540</text></ng-template></neu-dashboard-grid>",
+    "inputs": "columns, minTileWidth, order, framed, editing, earlierLabel, laterLabel",
+    "outputs": "orderChange"
+  },
+  {
+    "entry": "breadcrumb",
+    "name": "Breadcrumb",
+    "symbol": "NeuBreadcrumbComponent",
+    "example": "<neu-breadcrumb [items]=\"path\" (selected)=\"navigate($event)\" />",
+    "inputs": "items, separator, expandLabel, collapseLabel",
+    "outputs": "selected"
+  },
+  {
+    "entry": "pagination",
+    "name": "Pagination",
+    "symbol": "NeuPaginationComponent",
+    "example": "<neu-pagination [total]=\"total\" [pageSize]=\"10\" [(page)]=\"page\" />",
+    "inputs": "page, total, pageSize, maxVisible, pageLabel, previousLabel, nextLabel, emptyLabel",
+    "outputs": "pageChange"
+  },
+  {
+    "entry": "detail-list",
+    "name": "Detail List",
+    "symbol": "NeuDetailListComponent",
+    "example": "<neu-detail-list [items]=\"details\" [columns]=\"3\" (action)=\"onAction($event)\" />",
+    "inputs": "items, columns, emptyValue",
+    "outputs": "action"
+  },
+  {
+    "entry": "command-palette",
+    "name": "Command Palette",
+    "symbol": "NeuCommandPaletteComponent",
+    "example": "<neu-command-palette [commands]=\"commands\" [(query)]=\"query\" (commandAction)=\"run($event)\" />",
+    "inputs": "commands, query, searchLabel, placeholder, emptyLabel",
+    "outputs": "queryChange, commandAction"
   }
 ]

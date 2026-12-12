@@ -1,6 +1,6 @@
 {
   "name": "@neural-ui/native",
-  "version": "0.1.0-beta.21",
+  "version": "0.1.0-beta.22",
   "private": false,
   "type": "module",
   "description": "Signals-first native Angular components for iOS and Android.",
@@ -285,6 +285,38 @@
     "./uploader": {
       "types": "./dist/uploader/index.d.ts",
       "default": "./dist/uploader/index.js"
+    },
+    "./table": {
+      "types": "./dist/table/index.d.ts",
+      "default": "./dist/table/index.js"
+    },
+    "./scheduler": {
+      "types": "./dist/scheduler/index.d.ts",
+      "default": "./dist/scheduler/index.js"
+    },
+    "./kanban": {
+      "types": "./dist/kanban/index.d.ts",
+      "default": "./dist/kanban/index.js"
+    },
+    "./dashboard-grid": {
+      "types": "./dist/dashboard-grid/index.d.ts",
+      "default": "./dist/dashboard-grid/index.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/breadcrumb/index.d.ts",
+      "default": "./dist/breadcrumb/index.js"
+    },
+    "./pagination": {
+      "types": "./dist/pagination/index.d.ts",
+      "default": "./dist/pagination/index.js"
+    },
+    "./detail-list": {
+      "types": "./dist/detail-list/index.d.ts",
+      "default": "./dist/detail-list/index.js"
+    },
+    "./command-palette": {
+      "types": "./dist/command-palette/index.d.ts",
+      "default": "./dist/command-palette/index.js"
     }
   },
   "files": [

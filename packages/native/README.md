@@ -6,7 +6,7 @@
 
 Neural Native brings the Neural visual language to [Angular Native](https://ng-native.com) with Angular signals, typed APIs, shared themes and modular imports.
 
-**Beta: `0.1.0-beta.21`.** APIs and framework compatibility may change before 1.0. Keep your Angular Native packages on the same release and commit your application lockfile.
+**Beta: `0.1.0-beta.22`.** APIs and framework compatibility may change before 1.0. Keep your Angular Native packages on the same release and commit your application lockfile.
 
 ## Documentation
 
@@ -107,12 +107,15 @@ import { NeuGalleryComponent } from '@neural-ui/native/gallery';
 | Actions | Button, IconButton, Button Group, Toggle Button Group, Toolbar, Speed Dial |
 | Forms | Input, Textarea, Password, Input Mask, Input OTP, Input Tags, Inline Editor, Checkbox, Switch, Radio, Number Input, Slider, Rating, Form Field, Uploader |
 | Selection | Select, Autocomplete, Listbox, Cascade Select, Tree Select, Pick List, Calendar, Date Input, Filter Bar |
-| Navigation | Nav, Tabs, Stepper, Menu, Context Menu, Sidebar |
+| Navigation | Breadcrumb, Command Palette, Nav, Tabs, Stepper, Menu, Context Menu, Sidebar |
 | Surfaces | Card, Panel, Accordion, Divider, Modal, Bottom Sheet, Confirm Dialog, Popover |
+| Adaptive layouts and data | Table, Scheduler, Kanban, Dashboard Grid, Detail List, Pagination |
 | Data and media | Data View, Virtual List, Tree, Timeline, Avatar, Avatar Group, Stats Card, Carousel, Gallery, Image Viewer |
 | Feedback | Alert, Toast, Chip, Badge, Spinner, Progress Bar, Meter Group, Skeleton, Empty State, Notification Center |
 
 Theme and shared utilities have their own `@neural-ui/native/theme` and `@neural-ui/native/foundation` entries. See the [component catalogue](https://github.com/PedroMorenoTrujillo/neural-native/blob/main/docs/components.json) and [native examples](https://github.com/PedroMorenoTrujillo/neural-native/tree/main/apps/showcase/src/app).
+
+[Adaptive component examples and layout behavior](https://github.com/PedroMorenoTrujillo/neural-native/blob/main/docs/adaptive.md)
 
 ## State and forms
 
