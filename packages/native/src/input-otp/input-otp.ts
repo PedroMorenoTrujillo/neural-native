@@ -30,6 +30,8 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
         class="otp-input"
         [neuralValue]="value()"
         [accessibilityLabel]="label()"
+        [accessibilityHint]="fieldHint()"
+        [attr.aria-required]="required() ? 'true' : null"
         keyboardType="number-pad"
         textContentType="oneTimeCode"
         autoComplete="one-time-code"

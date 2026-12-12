@@ -352,6 +352,22 @@ export class NeuCalendarComponent {
       const value = this.value();
       if (isoDate(value)) this.month.set(value.slice(0, 7));
     });
+    effect(() => {
+      const current = this.month();
+      const min = isoDate(this.min()) ? this.min().slice(0, 7) : '';
+      const max = isoDate(this.max()) ? this.max().slice(0, 7) : '';
+      if (min && max && min > max) return;
+      if (min && current < min) this.month.set(min);
+      else if (max && current > max) this.month.set(max);
+
+      if (this.view() === 'years') {
+        const start = this.yearStart();
+        if ((min && start + 11 < Number(min.slice(0, 4))) ||
+            (max && start > Number(max.slice(0, 4)))) {
+          this.yearStart.set(this.yearBlock());
+        }
+      }
+    });
   }
   protected unavailable(date: string): boolean {
     return (
@@ -393,9 +409,12 @@ export class NeuCalendarComponent {
     if (!this.disabled())
       this.view.update((view) => (view === 'months' ? 'days' : 'months'));
   }
+  private yearBlock(): number {
+    return Math.max(1, Math.floor(this.year() / 12) * 12);
+  }
   protected showYears(): void {
     if (this.disabled()) return;
-    this.yearStart.set(Math.max(1, Math.floor(this.year() / 12) * 12));
+    this.yearStart.set(this.yearBlock());
     this.view.update((view) => (view === 'years' ? 'days' : 'years'));
   }
   protected monthAvailable(month: string): boolean {

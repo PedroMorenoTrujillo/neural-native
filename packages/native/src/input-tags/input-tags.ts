@@ -35,7 +35,7 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
         (changeText)="textSync.synchronize()"
         class="control grow tag-entry"
         [neuralValue]="draft()"
-        (neuralValueChange)="draft.set($event)"
+        (neuralValueChange)="edit($event)"
         [accessibilityLabel]="label()"
         [placeholder]="placeholder()"
         [placeholderTextColor]="mutedColor()"
@@ -90,24 +90,36 @@ export class NeuInputTagsComponent {
   readonly addLabel = input('Add');
   readonly placeholder = input('');
   readonly removeLabel = input('Remove');
+  readonly duplicateLabel = input('Duplicate');
   readonly touch = output<void>();
   protected readonly draft = signal('');
-  protected readonly message = signal('');
+  private readonly duplicate = signal('');
+  protected readonly message = computed(() => {
+    const tag = this.duplicate();
+    return tag && this.draft().trim() === tag && this.value().includes(tag)
+      ? this.duplicateLabel() + ': ' + tag
+      : '';
+  });
+  protected edit(text: string): void {
+    this.duplicate.set('');
+    this.draft.set(text);
+  }
   protected add(): void {
     if (this.disabled() || this.readonly()) return;
     const text = this.draft().trim();
     if (!text || this.value().length >= this.max()) return;
     if (this.value().includes(text)) {
-      this.message.set('Duplicate: ' + text);
+      this.duplicate.set(text);
       return;
     }
     this.value.update((x) => [...x, text]);
     this.draft.set('');
-    this.message.set('');
+    this.duplicate.set('');
     this.touch.emit();
   }
   protected remove(tag: string): void {
     if (!this.disabled() && !this.readonly()) {
+      if (this.duplicate() === tag) this.duplicate.set('');
       this.value.update((x) => x.filter((t) => t !== tag));
       this.touch.emit();
     }
