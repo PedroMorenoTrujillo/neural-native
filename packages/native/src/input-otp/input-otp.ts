@@ -29,7 +29,6 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
         (changeText)="textSync.synchronize()"
         class="otp-input"
         [neuralValue]="value()"
-        [maxLength]="digits()"
         [accessibilityLabel]="label()"
         keyboardType="number-pad"
         textContentType="oneTimeCode"

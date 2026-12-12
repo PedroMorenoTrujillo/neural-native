@@ -6,7 +6,7 @@
 
 Neural Native brings the Neural visual language to [Angular Native](https://ng-native.com) with Angular signals, typed APIs, shared themes and modular imports.
 
-**Beta: `0.1.0-beta.18`.** APIs and framework compatibility may change before 1.0. Keep your Angular Native packages on the same release and commit your application lockfile.
+**Beta: `0.1.0-beta.19`.** APIs and framework compatibility may change before 1.0. Keep your Angular Native packages on the same release and commit your application lockfile.
 
 ## Documentation
 

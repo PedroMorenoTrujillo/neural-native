@@ -18,7 +18,7 @@ import {
   type HostNode,
   type ResponderEvent,
 } from '@ng-native/fabric';
-import { finite, clamp, bounded } from '../foundation/mobile.js';
+import { bounded, clamp, stepBounded } from '../foundation/mobile.js';
 import { NeuHaptics, type NeuHapticFeedback } from '../foundation/haptics.js';
 
 @Component({
@@ -133,8 +133,8 @@ export class NeuSliderComponent implements AfterViewInit, OnDestroy {
     if (event.nativeEvent.actionName === 'setMinimum') this.commit(this.min());
     if (event.nativeEvent.actionName === 'setMaximum') this.commit(this.max());
   }
-  protected change(direction: number): void {
-    this.commit(this.value() + direction * Math.abs(finite(this.step(), 1)));
+  protected change(direction: 1 | -1): void {
+    this.commit(stepBounded(this.value(), this.min(), this.max(), this.step(), direction));
   }
   private commit(value: number): void {
     if (this.disabled() || this.readonly()) return;
