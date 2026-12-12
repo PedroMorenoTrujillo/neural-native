@@ -53,6 +53,8 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
     </view>
     @if (invalid() && error()) {
       <text class="error" accessibilityRole="alert">{{ error() }}</text>
+    } @else if (hint()) {
+      <text class="muted">{{ hint() }}</text>
     }
   </view>`,
   styleUrl: '../foundation/mobile.css',

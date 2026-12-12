@@ -6,6 +6,9 @@ import { NeuInputTagsComponent } from './input-tags/input-tags.ts';
 import { NeuNumberInputComponent } from './number-input/number-input.ts';
 import { NeuDateInputComponent } from './date-input/date-input.ts';
 
+import { NeuPasswordComponent } from './password/password.ts';
+import { NeuInlineEditorComponent } from './inline-editor/inline-editor.ts';
+
 afterEach(cleanup);
 
 test('empty calendar stays navigable when limits move across decades', async () => {
@@ -78,4 +81,32 @@ test('numeric edits only commit decimal notation', async () => {
   }
   await fireEvent.changeText(screen.getByLabelText('Amount'), '2,5');
   expect(r.instance.value()).toBe(2.5);
+});
+
+test('password displays help until an active error replaces it', async () => {
+  const r = await render(NeuPasswordComponent, { inputs: { label: 'Secret', hint: 'Use letters', error: 'Try again' } });
+  expect(screen.getByText('Use letters')).toBeTruthy();
+  await r.rerender({ inputs: { invalid: true } });
+  expect(screen.getByRole('alert')).toBeTruthy();
+  expect(screen.getByText('Try again')).toBeTruthy();
+  expect(screen.queryByText('Use letters')).toBeNull();
+  await r.rerender({ inputs: { invalid: false } });
+  expect(screen.getByText('Use letters')).toBeTruthy();
+});
+
+test('inline editor retains field feedback across read and edit modes', async () => {
+  const r = await render(NeuInlineEditorComponent, { inputs: { label: 'Alias', hint: 'Use letters', error: 'Try again' } });
+  const user = userEvent.setup();
+  const button = screen.getByRole('button', { name: 'Alias' });
+  expect(button.props['accessibilityHint']).toBe('Use letters');
+  expect(screen.getByText('Use letters')).toBeTruthy();
+  await user.press(button);
+  expect(screen.getByText('Use letters')).toBeTruthy();
+  await r.rerender({ inputs: { invalid: true } });
+  expect(screen.queryByText('Use letters')).toBeNull();
+  expect(screen.getByText('Try again')).toBeTruthy();
+  expect(screen.getByLabelText('Alias').props['accessibilityHint']).toBe('Try again');
+  await user.press(screen.getByRole('button', { name: 'Cancel' }));
+  expect(screen.getByRole('button', { name: 'Alias' }).props['accessibilityHint']).toBe('Try again');
+  expect(screen.getByRole('alert')).toBeTruthy();
 });

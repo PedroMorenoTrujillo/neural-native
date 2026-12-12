@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.21 - 2026-12-12
+
+- Show field hints on Password and Inline Editor. Active errors replace the hint, including while Inline Editor is in read mode.
+
 ## 0.1.0-beta.20 - 2026-12-12
 
 - Keep Calendar and Date Input within the allowed month and year range without selecting a date.

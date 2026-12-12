@@ -40,6 +40,8 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
         [attr.aria-required]="required() ? 'true' : null"
         [disabled]="disabled()"
         [readonly]="readonly()"
+        [invalid]="invalid()"
+        [touched]="touched()"
         (submitEditing)="save()"
       /><view class="row"
         ><neu-button
@@ -59,11 +61,17 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
         class="control"
         accessibilityRole="button"
         [accessibilityLabel]="label()"
+        [accessibilityHint]="fieldHint()"
         [accessibilityValue]="{ text: value() || placeholder() }"
         [disabled]="disabled() || readonly()"
         (press)="begin()"
         ><text class="label">{{ value() || placeholder() }}</text></pressable
       >
+    }
+    @if (invalid() && error()) {
+      <text class="error" accessibilityRole="alert">{{ error() }}</text>
+    } @else if (hint()) {
+      <text class="muted">{{ hint() }}</text>
     }
   </view>`,
   styleUrl: '../foundation/mobile.css',
