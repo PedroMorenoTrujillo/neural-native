@@ -58,3 +58,36 @@ Import both `NeuDashboardGridComponent` and `NeuDashboardTileDirective` from `@n
   </ng-template>
 </neu-dashboard-grid>
 ```
+
+## Breadcrumb
+
+Import `NeuBreadcrumbComponent` from `@neural-ui/native/breadcrumb`. Pass the current location as the last item. A press on an enabled parent emits the item, leaving routing to the application. Long paths collapse to the two most recent levels below 560 logical pixels. The user can expand the full path.
+
+```html
+<neu-breadcrumb [items]="path" (selected)="navigate($event)" />
+```
+
+## Pagination
+
+Import `NeuPaginationComponent` from `@neural-ui/native/pagination`. Page numbers start at one. Supply the record count through `total` and the number of records per page through `pageSize`. The control fits the numbered buttons to its width and caps them at `maxVisible`. An empty result disables both arrows. Reset the application's page to one when changing filters. Clamping the visible page after a data change does not emit a navigation event.
+
+```html
+<neu-pagination [total]="total()" [pageSize]="10" [(page)]="page" />
+```
+
+## Detail List
+
+Import `NeuDetailListComponent` from `@neural-ui/native/detail-list`. Each item has a unique `id`, a `label` and a string `value`. Supply `action` on an item to add a button for that field. Use `columns` to limit the number of fields in a row.
+
+```html
+<neu-detail-list [items]="booking" [columns]="3" (action)="showDetails($event)" />
+```
+
+## Command Palette
+
+Import `NeuCommandPaletteComponent` from `@neural-ui/native/command-palette`. Provide commands with an `id`, a `label` and optional `detail`, `keywords` or `disabled`. A search matches every word across these fields, ignoring case and accents. The palette runs inline. The application owns shortcuts, dismissal and command execution. A surrounding scroll view with `keyboardShouldPersistTaps="handled"` lets users select a command while typing.
+
+```html
+<neu-command-palette [commands]="commands" [(query)]="query"
+  (commandAction)="execute($event)" />
+```

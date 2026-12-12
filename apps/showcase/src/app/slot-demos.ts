@@ -6,6 +6,8 @@ import {
 } from '@angular/core';
 import { View, Text } from '@ng-native/components';
 import {
+  NeuBreadcrumbComponent,
+  NeuCommandPaletteComponent,
   NeuDashboardGridComponent,
   NeuDashboardTileDirective,
   NeuCardComponent,
@@ -180,4 +182,37 @@ export class NativeToolbarDemo {
 })
 export class NativeDashboardDemo {
   readonly order = signal<readonly string[]>(['sales', 'orders']);
+}
+
+@Component({
+  selector: 'native-breadcrumb-demo',
+  imports: [NeuBreadcrumbComponent, NeuButtonComponent],
+  template: `
+    <neu-breadcrumb [items]="path.slice(0, length())" (selected)="length.set(path.indexOf($event) + 1)"
+      expandLabel="Mostrar ruta completa" collapseLabel="Contraer ruta" />
+    @if (length() < path.length) {
+      <neu-button [label]="'Abrir ' + path[length()].label" (pressed)="length.set(length() + 1)" />
+    }`,
+})
+export class NativeBreadcrumbDemo {
+  readonly path = ['Estudio', 'Archivos', 'Campañas', 'Verano'].map((label, index) => ({ id: String(index), label }));
+  readonly length = signal(4);
+}
+
+@Component({
+  selector: 'native-command-demo',
+  imports: [Text, NeuCommandPaletteComponent],
+  styles: PROJECTED_TEXT_STYLES,
+  template: `
+    <neu-command-palette [commands]="commands" searchLabel="Buscar acciones"
+      placeholder="Escribe para filtrar" emptyLabel="Sin resultados"
+      (commandAction)="selection.set($event.label)" />
+    <text accessibilityLiveRegion="polite">Escena activa · {{ selection() }}</text>`,
+})
+export class NativeCommandDemo {
+  readonly commands = [
+    { id: 'sun', label: 'Atardecer', detail: 'Luz cálida' },
+    { id: 'blue', label: 'Hora azul', detail: 'Luz fría' },
+  ];
+  readonly selection = signal('Atardecer');
 }

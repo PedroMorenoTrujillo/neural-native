@@ -1,5 +1,5 @@
 import { type Type } from '@angular/core';
-import {NativeDashboardDemo,NativeCardDemo,NativeFormFieldDemo,NativePanelDemo,NativeTabsDemo,NativeModalDemo,NativeBottomSheetDemo,NativePopoverDemo,NativeStepperDemo,NativeToolbarDemo} from './slot-demos.js';
+import {NativeBreadcrumbDemo,NativeCommandDemo,NativeDashboardDemo,NativeCardDemo,NativeFormFieldDemo,NativePanelDemo,NativeTabsDemo,NativeModalDemo,NativeBottomSheetDemo,NativePopoverDemo,NativeStepperDemo,NativeToolbarDemo} from './slot-demos.js';
 import {
   NeuAccordionComponent,
   NeuAlertComponent,
@@ -57,6 +57,8 @@ import {
   NeuSwitchComponent,
 
   NeuTextareaComponent,
+  NeuPaginationComponent,
+  NeuDetailListComponent,
   NeuTableComponent,
   NeuSchedulerComponent,
   NeuKanbanComponent,
@@ -930,4 +932,26 @@ export const NATIVE_DEMOS: readonly NativeDemo[] = [
     },
   },
   { entry: 'dashboard-grid', name: 'Dashboard Grid', component: NativeDashboardDemo, inputs: {} },
+  {
+    entry: 'breadcrumb', name: 'Breadcrumb', component: NativeBreadcrumbDemo, inputs: {},
+  },
+  {
+    entry: 'pagination', name: 'Pagination', component: NeuPaginationComponent,
+    inputs: {
+      total: 70, pageSize: 10, pageLabel: 'Página', previousLabel: 'Página anterior',
+      nextLabel: 'Página siguiente', emptyLabel: 'Sin páginas',
+    },
+  },
+  {
+    entry: 'detail-list', name: 'Detail List', component: NeuDetailListComponent,
+    inputs: {
+      items: [
+        { id: 'ref', label: 'Reserva', value: 'R6Y8Q' }, { id: 'seat', label: 'Asiento', value: '14A' },
+        { id: 'date', label: 'Salida', value: '09:00' }, { id: 'fare', label: 'Tarifa', value: 'Flex' },
+      ],
+    },
+  },
+  {
+    entry: 'command-palette', name: 'Command Palette', component: NativeCommandDemo, inputs: {},
+  },
 ];

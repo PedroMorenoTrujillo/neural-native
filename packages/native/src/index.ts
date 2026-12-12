@@ -70,3 +70,7 @@ export * from './table/index.js';
 export * from './scheduler/index.js';
 export * from './kanban/index.js';
 export * from './dashboard-grid/index.js';
+export * from './breadcrumb/index.js';
+export * from './pagination/index.js';
+export * from './detail-list/index.js';
+export * from './command-palette/index.js';

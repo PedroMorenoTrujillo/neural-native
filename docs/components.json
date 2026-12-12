@@ -550,5 +550,37 @@
     "example": "<neu-dashboard-grid [(order)]=\"order\" [editing]=\"true\"><ng-template neuDashboardTile=\"sales\" label=\"Sales\"><text>$540</text></ng-template></neu-dashboard-grid>",
     "inputs": "columns, minTileWidth, order, framed, editing, earlierLabel, laterLabel",
     "outputs": "orderChange"
+  },
+  {
+    "entry": "breadcrumb",
+    "name": "Breadcrumb",
+    "symbol": "NeuBreadcrumbComponent",
+    "example": "<neu-breadcrumb [items]=\"path\" (selected)=\"navigate($event)\" />",
+    "inputs": "items, separator, expandLabel, collapseLabel",
+    "outputs": "selected"
+  },
+  {
+    "entry": "pagination",
+    "name": "Pagination",
+    "symbol": "NeuPaginationComponent",
+    "example": "<neu-pagination [total]=\"total\" [pageSize]=\"10\" [(page)]=\"page\" />",
+    "inputs": "page, total, pageSize, maxVisible, pageLabel, previousLabel, nextLabel, emptyLabel",
+    "outputs": "pageChange"
+  },
+  {
+    "entry": "detail-list",
+    "name": "Detail List",
+    "symbol": "NeuDetailListComponent",
+    "example": "<neu-detail-list [items]=\"details\" [columns]=\"3\" (action)=\"onAction($event)\" />",
+    "inputs": "items, columns, emptyValue",
+    "outputs": "action"
+  },
+  {
+    "entry": "command-palette",
+    "name": "Command Palette",
+    "symbol": "NeuCommandPaletteComponent",
+    "example": "<neu-command-palette [commands]=\"commands\" [(query)]=\"query\" (commandAction)=\"run($event)\" />",
+    "inputs": "commands, query, searchLabel, placeholder, emptyLabel",
+    "outputs": "queryChange, commandAction"
   }
 ]

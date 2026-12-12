@@ -107,9 +107,9 @@ import { NeuGalleryComponent } from '@neural-ui/native/gallery';
 | Actions | Button, IconButton, Button Group, Toggle Button Group, Toolbar, Speed Dial |
 | Forms | Input, Textarea, Password, Input Mask, Input OTP, Input Tags, Inline Editor, Checkbox, Switch, Radio, Number Input, Slider, Rating, Form Field, Uploader |
 | Selection | Select, Autocomplete, Listbox, Cascade Select, Tree Select, Pick List, Calendar, Date Input, Filter Bar |
-| Navigation | Nav, Tabs, Stepper, Menu, Context Menu, Sidebar |
+| Navigation | Breadcrumb, Command Palette, Nav, Tabs, Stepper, Menu, Context Menu, Sidebar |
 | Surfaces | Card, Panel, Accordion, Divider, Modal, Bottom Sheet, Confirm Dialog, Popover |
-| Adaptive layouts and data | Table, Scheduler, Kanban, Dashboard Grid |
+| Adaptive layouts and data | Table, Scheduler, Kanban, Dashboard Grid, Detail List, Pagination |
 | Data and media | Data View, Virtual List, Tree, Timeline, Avatar, Avatar Group, Stats Card, Carousel, Gallery, Image Viewer |
 | Feedback | Alert, Toast, Chip, Badge, Spinner, Progress Bar, Meter Group, Skeleton, Empty State, Notification Center |
 

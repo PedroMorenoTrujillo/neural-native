@@ -141,6 +141,7 @@ export class NativeCatalogueComponent {
       'date',
       'selection',
       'current',
+      'page',
       'order',
     ]) {
       const field = instance[key];
