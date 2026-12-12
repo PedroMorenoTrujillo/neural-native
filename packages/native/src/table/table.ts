@@ -27,7 +27,8 @@ export interface NeuTableSort {
     .record { min-height: 56px; padding-top: 12px; padding-bottom: 12px; border-top-width: 1px; border-color: var(--neu-surface-border, #e1e6ed); }
     .stacked { flex-direction: column; align-items: stretch; }
     .cell { flex: 1; min-width: 0; gap: 4px; }
-    .heading { min-height: 48px; justify-content: center; }
+    .heading { min-width: 48px; min-height: 48px; justify-content: center; }
+    .compact { flex-grow: 1; }
     .end { text-align: right; }
     .active { background-color: var(--neu-tonal, #e9edfc); }
     .value { flex-shrink: 1; }
@@ -39,7 +40,7 @@ export interface NeuTableSort {
     <view class="frame outline" [collapsable]="false" (layout)="width.set($event.nativeEvent.layout.width)">
       <view class="line" [class.wrap]="compact()">
         @for (column of columns(); track column.key) {
-          <pressable class="heading" [class.cell]="!compact()" accessibilityRole="button"
+          <pressable class="heading" [class.cell]="!compact()" [class.compact]="compact()" accessibilityRole="button"
             [disabled]="column.sortable === false" [accessibilityLabel]="column.label"
             [accessibilityValue]="{text: sort()?.key === column.key ? (sort()?.direction === 'asc' ? ascendingLabel() : descendingLabel()) : ''}"
             (press)="order(column)">

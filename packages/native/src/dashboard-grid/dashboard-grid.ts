@@ -17,8 +17,8 @@ export class NeuDashboardTileDirective {
   imports: [View, Text, Pressable, NgTemplateOutlet],
   styleUrl: '../foundation/mobile.css',
   styles: `
-    .grid { flex-wrap: wrap; flex-direction: row; margin: -5px; }
-    .slot { flex-grow: 1; padding: 5px; min-width: 0; }
+    .grid { flex-wrap: wrap; flex-direction: row; gap: 10px; }
+    .slot { flex-grow: 1; min-width: 0; }
     .tile { flex-grow: 1; gap: 8px; }
     .framed { background-color: var(--neu-surface, #fff); border-radius: 16px; padding: 14px; }
     .controls { flex-direction: row; gap: 8px; align-items: center; }
@@ -70,7 +70,11 @@ export class NeuDashboardGridComponent {
     return Math.max(1, Math.min(max, Math.floor((this.width() + 10) / (min + 10))));
   });
   protected tileWidth(span: number): string {
-    return Math.min(100, Math.floor(Math.max(1, Math.floor(span) || 1) * 100000 / this.columnCount()) / 1000) + '%';
+    const columns = this.columnCount();
+    const count = Math.max(1, Math.floor(span) || 1);
+    if (count >= columns) return '100%';
+    // Reserve the gaps between tiles. A spanning tile also covers the gaps within its span.
+    return Math.floor((this.width() + 10) * count / columns - 10) + 'px';
   }
   protected move(index: number, step: number): void {
     const order = this.tiles().map(t => t.id());

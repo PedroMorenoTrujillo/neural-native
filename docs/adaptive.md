@@ -4,7 +4,7 @@ Use stable, unique string IDs for rows, events, cards, columns and dashboard til
 
 ## Table
 
-Import `NeuTableComponent` and `NeuTableColumn` from `@neural-ui/native/table`. Use a numeric value for sorting and a separate formatter for presentation. The query searches displayed text. The component switches to labeled rows when columns do not fit. It renders all supplied rows, so pass a bounded page or use Virtual List for long feeds.
+Import `NeuTableComponent` and `NeuTableColumn` from `@neural-ui/native/table`. Use a numeric value for sorting and a separate formatter for presentation. The query searches displayed text. The component switches to labeled rows when columns do not fit. Sort buttons keep a minimum touch area of 48 × 48 logical pixels and wrap when necessary. It renders all supplied rows, so pass a bounded page or use Virtual List for long feeds.
 
 ```ts
 type Order = { id: string; client: string; total: number };
@@ -27,7 +27,7 @@ const columns: NeuTableColumn<Order>[] = [
 
 Import `NeuSchedulerComponent` from `@neural-ui/native/scheduler`. Supply local calendar dates as YYYY-MM-DD and same-day times as HH:mm. The host app owns timezone conversion, recurring events and editing. Show overnight events separately. Invalid times and entries ending at or before their start are omitted.
 
-The default view shows one day's schedule on narrow screens and the week at 680 logical pixels or more. Set `view="day"` or `view="week"` to override. Changing days using the date strip clears the selected event.
+The default view shows one day's schedule on narrow screens and the week at 680 logical pixels or more. Set `view="day"` or `view="week"` to override. Changing days using the date strip clears the selected event. Below 320 logical pixels of available width, the date strip wraps to keep each day at least 44 logical pixels wide.
 
 ```html
 <neu-scheduler [events]="events" [(date)]="date" [(selection)]="eventId"

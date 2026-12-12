@@ -144,8 +144,20 @@ test('agenda expands to the week and collapses back onto the selected date', asy
   const view = screen.getByRole('button', { name: 'Next week' }).parent!.parent!;
   expect(screen.queryByRole('button', { name: 'Meeting' })).toBeNull();
   await fireEvent.layout(view, { width: 1024, height: 700 });
+  const day = () => screen.getByRole('button', { name: '2026-12-10' });
+  const agenda = () => screen.getByRole('button', { name: 'Meeting' }).parent!;
+  expect(agenda().props.width).toBe(198);
+  expect(agenda().parent!.props.columnGap).toBe(8);
+  expect(agenda().parent!.props.marginLeft ?? 0).toBeGreaterThanOrEqual(0);
   await userEvent.setup().press(screen.getByRole('button', { name: 'Meeting' }));
+  await fireEvent.layout(view, { width: 296, height: 600 });
+  expect(day().props.minWidth).toBe(44);
+  expect(day().props.width).toBe('22%');
+  expect(agenda().props.width).toBe('100%');
   await fireEvent.layout(view, { width: 320, height: 600 });
+  expect(day().props.width).toBe(0);
+  expect(day().parent!.props.columnGap).toBe(2);
+  expect(day().props.minWidth * 7 + day().parent!.props.columnGap * 6).toBeLessThanOrEqual(320);
   expect(r.instance.date()).toBe('2026-12-10');
   expect(r.instance.selection()).toBe('a');
   expect(screen.getByRole('button', { name: 'Meeting' })).toBeDefined();
@@ -160,6 +172,7 @@ test('table switches between labeled and aligned records without losing the sele
   expect(screen.getAllByText('Client')).toHaveLength(1);
   await fireEvent.layout(row.parent!, { width: 120, height: 600 });
   expect(screen.getAllByText('Client')).toHaveLength(2);
+  expect(screen.getByRole('button', { name: 'Client' }).props.minWidth).toBe(48);
   expect(r.instance.selection()).toBe('Cove');
 });
 
@@ -170,7 +183,10 @@ test('tiles reflow from a single column up to the configured maximum', async () 
   await fireEvent.layout(view(), { width: 280, height: 600 });
   expect(slot().props.width).toBe('100%');
   await fireEvent.layout(view(), { width: 360, height: 600 });
-  expect(slot().props.width).toBe('50%');
+  const grid = slot().parent!.props;
+  expect(grid.marginRight ?? 0).toBeGreaterThanOrEqual(0);
+  expect(grid.columnGap).toBe(10);
+  expect(slot().props.width * 2 + grid.columnGap).toBe(360);
   await fireEvent.layout(view(), { width: 1440, height: 600 });
-  expect(slot().props.width).toBe('25%');
+  expect(slot().props.width).toBe(352);
 });

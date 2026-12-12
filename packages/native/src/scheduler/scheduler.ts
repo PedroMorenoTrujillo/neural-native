@@ -27,14 +27,15 @@ const timePattern = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
   styles: `
     .spread { justify-content: space-between; }
     .month { text-align: center; flex-shrink: 1; }
-    .week { flex-direction: row; gap: 2px; }
-    .day { flex: 1; align-items: center; min-height: 76px; justify-content: center; gap: 3px; border-radius: 14px; }
+    .week { flex-direction: row; flex-wrap: wrap; gap: 2px; }
+    .day { flex-grow: 1; width: 0; min-width: 44px; align-items: center; min-height: 76px; justify-content: center; gap: 3px; border-radius: 14px; }
+    .split { width: 22%; min-height: 64px; }
     .date { font-weight: 700; font-size: 17px; }
     .dot { width: 5px; height: 5px; background-color: var(--neu-accent, #3155d9); border-radius: 3px; }
     .light { background-color: var(--neu-on-accent, #fff); }
     .hidden { opacity: 0; }
-    .board { flex-direction: row; flex-wrap: wrap; margin: 0 -4px; }
-    .agenda { padding: 4px; gap: 10px; }
+    .board { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+    .agenda { gap: 10px; }
     .appointment { border-radius: 14px; padding: 14px; gap: 5px; background-color: var(--neu-surface, #fff); border-left-width: 4px; border-left-color: var(--neu-accent, #3155d9); }
     .chosen { background-color: var(--neu-tonal, #e9edfc); }
     .time { font-size: 14px; font-weight: 600; color: var(--neu-accent, #3155d9); }
@@ -50,7 +51,7 @@ const timePattern = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
       </view>
       <view class="week">
         @for (day of week(); track day.date) {
-          <pressable class="day" [class.selected]="day.date === active()" accessibilityRole="button"
+          <pressable class="day" [class.split]="width() < 320" [class.selected]="day.date === active()" accessibilityRole="button"
             [accessibilityLabel]="day.date" [accessibilityState]="{ selected: day.date === active() }" (press)="changeDay(day.date)">
             <text [class]="day.date === active() ? 'selected-text' : 'muted'">{{ day.short }}</text>
             <text class="date" [class.selected-text]="day.date === active()" [class.label]="day.date !== active()">{{ day.number }}</text>
@@ -121,6 +122,7 @@ export class NeuSchedulerComponent {
       ? this.week() : this.week().filter(d => d.date === this.active()));
   protected readonly dayWidth = computed(() => {
     if (this.displayedDays().length <= 1) return '100%';
-    return Math.floor(100000 / Math.min(7, Math.max(1, Math.floor(this.width() / 195)))) / 1000 + '%';
+    const columns = Math.min(7, Math.max(1, Math.floor(this.width() / 195)));
+    return columns === 1 ? '100%' : Math.floor((this.width() - 8 * (columns - 1)) / columns) + 'px';
   });
 }
