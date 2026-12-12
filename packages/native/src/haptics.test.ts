@@ -19,6 +19,18 @@ const configured = (d: NeuHapticsDriver, options = {}) => [
   { provide: NEU_HAPTICS_OPTIONS, useValue: { enabled: true, minimumIntervalMs: 0, ...options } },
 ];
 
+test('partial options preserve opt-in even when hardware is available', async () => {
+  const d = driver();
+  const r = await render(Empty, { providers: [
+    { provide: NEU_HAPTICS_DRIVER, useValue: d },
+    { provide: NEU_HAPTICS_OPTIONS, useValue: { minimumIntervalMs: 20 } },
+  ] });
+  const h = r.componentRef.injector.get(NeuHaptics);
+  expect(h.enabled()).toBe(false);
+  expect(h.play()).toBe(false);
+  expect(d.play).not.toHaveBeenCalled();
+});
+
 test('feedback is opt-in and absent hardware is harmless', async () => {
   const r = await render(Empty);
   const h = r.componentRef.injector.get(NeuHaptics);
