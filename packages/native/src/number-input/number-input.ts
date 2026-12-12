@@ -87,8 +87,9 @@ export class NeuNumberInputComponent {
   }
   protected edit(text: string): void {
     if (this.unavailable()) return;
-    const n = Number(text.replace(',', '.'));
-    const valid = text.trim() !== '' && Number.isFinite(n);
+    const decimal = text.trim().replace(',', '.');
+    const n = Number(decimal);
+    const valid = /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(decimal) && Number.isFinite(n);
     const value = valid ? bounded(n, this.min(), this.max(), this.step()) : this.value();
     // Preserve blanks, signs and partial decimals while editing. The numeric
     // model stays bounded; blur or a step action restores its canonical text.

@@ -21,6 +21,7 @@ import { isoDate } from '../foundation/calendar.js';
         class="control"
         accessibilityRole="button"
         [accessibilityLabel]="label()"
+        [accessibilityHint]="fieldHint()"
         [accessibilityValue]="{ text: formatted() || placeholder() }"
         [accessibilityState]="{
           expanded: open(),
@@ -34,6 +35,8 @@ import { isoDate } from '../foundation/calendar.js';
       >
       @if (invalid() && error()) {
         <text class="error" accessibilityRole="alert">{{ error() }}</text>
+      } @else if (hint()) {
+        <text class="muted">{{ hint() }}</text>
       }</view
     ><neu-bottom-sheet [(open)]="open" [title]="label()" [closeLabel]="closeLabel()"
       ><neu-calendar

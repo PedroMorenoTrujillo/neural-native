@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-beta.20 - 2026-12-12
+
+- Keep Calendar and Date Input within the allowed month and year range without selecting a date.
+- Synchronize Autocomplete with external selections and hide suggestions below the search threshold.
+- Expose field hints and localized requirement labels on selection and text controls.
+- Add duplicateLabel to Input Tags and clear stale warnings when editing or removing a tag.
+- Restrict Number Input to decimal quantities with a dot or comma separator.
+
 ## 0.1.0-beta.19 - 2026-12-12
 
 - Let Input OTP accept pasted codes containing spaces or hyphens.

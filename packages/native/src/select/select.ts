@@ -44,6 +44,7 @@ import { NeuSelectItemDirective, NeuSelectSelectedDirective } from './select-tem
         class="control row"
         accessibilityRole="button"
         [accessibilityLabel]="label()"
+        [accessibilityHint]="fieldHint()"
         [accessibilityValue]="{ text: selectedLabel() || placeholder() }"
         [accessibilityState]="{
           expanded: open(),

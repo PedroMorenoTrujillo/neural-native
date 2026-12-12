@@ -31,6 +31,7 @@ import { findTreeNode } from '../foundation/tree.js';
       ><text class="label">{{ label() }}</text
       ><pressable class="control row" #triggerElement="pressable" accessibilityRole="button"
         [accessibilityLabel]="label() || placeholder()"
+        [accessibilityHint]="fieldHint()"
         [accessibilityValue]="{ text: selectedLabel() || placeholder() }"
         [accessibilityState]="{ expanded: open(), disabled: disabled() || readonly() }"
         [disabled]="disabled() || readonly()"
@@ -38,7 +39,11 @@ import { findTreeNode } from '../foundation/tree.js';
         <text class="label grow">{{ selectedLabel() || placeholder() }}</text>
         <ng-icon [svg]="chevron" [size]="20" color="var(--neu-muted, #596477)" />
       </pressable>
-      @if (invalid() && error()) { <text class="error" accessibilityRole="alert">{{ error() }}</text> }
+      @if (invalid() && error()) {
+        <text class="error" accessibilityRole="alert">{{ error() }}</text>
+      } @else if (hint()) {
+        <text class="muted">{{ hint() }}</text>
+      }
     </view
     ><neu-anchored-overlay [gap]="4" [(open)]="open" [anchor]="anchorRef()?.nativeElement" [closeLabel]="closeLabel()"
       ><neu-tree

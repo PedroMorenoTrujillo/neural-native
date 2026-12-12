@@ -27,6 +27,8 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
       (changeText)="textSync.synchronize()"
       class="control"
       [accessibilityLabel]="label()"
+      [accessibilityHint]="fieldHint()"
+      [attr.aria-required]="required() ? 'true' : null"
       [neuralValue]="query()"
       [disabled]="disabled()"
       [readonly]="readonly()"
@@ -35,7 +37,7 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
       (neuralValueChange)="search($event)"
       (touch)="touch.emit()"
     />
-    @if (searching()) {
+    @if (searching() && query().trim().length >= minLength()) {
       <neu-listbox
         [label]="label()"
         [options]="matches()"
@@ -48,6 +50,8 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
     }
     @if (invalid() && error()) {
       <text class="error" accessibilityRole="alert">{{ error() }}</text>
+    } @else if (hint()) {
+      <text class="muted">{{ hint() }}</text>
     }
   </view>`,
   styleUrl: '../foundation/mobile.css',
@@ -71,6 +75,7 @@ export class NeuAutocompleteComponent extends NeuTextControl {
     effect(() => {
       const value = this.value(),
         options = this.options();
+      if (value) this.searching.set(false);
       if (!this.searching()) {
         this.query.set(options.find((x) => x.id === value)?.label ?? '');
       }
@@ -79,7 +84,7 @@ export class NeuAutocompleteComponent extends NeuTextControl {
   protected search(text: string): void {
     if (this.disabled() || this.readonly()) return;
     this.query.set(text);
-    this.searching.set(true);
+    this.searching.set(text.trim().length > 0 || this.minLength() === 0);
     this.value.set('');
   }
   protected choose(id: string): void {
