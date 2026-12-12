@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-beta.19 - 2026-12-12
+
+- Let Input OTP accept pasted codes containing spaces or hyphens.
+- Keep both endpoints selectable in Slider and Number Input, and use the adjacent step when leaving an endpoint.
+- Start Calendar in the device's local month.
+
 ## 0.1.0-beta.17 - 2026-12-03
 
 - Align with Angular Native 0.33.0 and accept patch releases in the 0.33.x series.

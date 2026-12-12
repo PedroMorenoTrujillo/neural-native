@@ -11,7 +11,7 @@ import {
 import { View, Text } from '@ng-native/components';
 import { NeuNativePressable as Pressable } from '../foundation/native-pressable.js';
 import { NeuNativeTextInput as TextInput } from '../foundation/native-text-input.js';
-import { finite, bounded } from '../foundation/mobile.js';
+import { bounded, stepBounded } from '../foundation/mobile.js';
 
 import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
 
@@ -80,10 +80,10 @@ export class NeuNumberInputComponent {
       if (draft && (this.unavailable() || draft.value !== this.value())) this.draft.set(null);
     });
   }
-  protected change(direction: number): void {
+  protected change(direction: 1 | -1): void {
     if (this.unavailable()) return;
     this.draft.set(null);
-    this.commit(this.value() + direction * Math.abs(finite(this.step(), 1)));
+    this.commit(stepBounded(this.value(), this.min(), this.max(), this.step(), direction));
   }
   protected edit(text: string): void {
     if (this.unavailable()) return;
