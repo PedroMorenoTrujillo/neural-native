@@ -66,3 +66,7 @@ export * from './carousel/index.js';
 export * from './image-viewer/index.js';
 export * from './gallery/index.js';
 export * from './uploader/index.js';
+export * from './table/index.js';
+export * from './scheduler/index.js';
+export * from './kanban/index.js';
+export * from './dashboard-grid/index.js';

@@ -109,6 +109,7 @@ import { NeuGalleryComponent } from '@neural-ui/native/gallery';
 | Selection | Select, Autocomplete, Listbox, Cascade Select, Tree Select, Pick List, Calendar, Date Input, Filter Bar |
 | Navigation | Nav, Tabs, Stepper, Menu, Context Menu, Sidebar |
 | Surfaces | Card, Panel, Accordion, Divider, Modal, Bottom Sheet, Confirm Dialog, Popover |
+| Adaptive layouts and data | Table, Scheduler, Kanban, Dashboard Grid |
 | Data and media | Data View, Virtual List, Tree, Timeline, Avatar, Avatar Group, Stats Card, Carousel, Gallery, Image Viewer |
 | Feedback | Alert, Toast, Chip, Badge, Spinner, Progress Bar, Meter Group, Skeleton, Empty State, Notification Center |
 

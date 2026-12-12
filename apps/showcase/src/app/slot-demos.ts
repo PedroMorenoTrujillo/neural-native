@@ -6,6 +6,8 @@ import {
 } from '@angular/core';
 import { View, Text } from '@ng-native/components';
 import {
+  NeuDashboardGridComponent,
+  NeuDashboardTileDirective,
   NeuCardComponent,
   NeuFormFieldComponent,
   NeuPanelComponent,
@@ -164,4 +166,18 @@ export class NativeToolbarDemo {
   readonly actions = input<readonly NeuOption[]>([]);
   readonly value = model('');
   readonly query = model('');
+}
+
+@Component({
+  selector: 'native-dashboard-demo',
+  imports: [Text, NeuDashboardGridComponent, NeuDashboardTileDirective],
+  styles: PROJECTED_TEXT_STYLES,
+  template: `
+    <neu-dashboard-grid [editing]="true" [(order)]="order" earlierLabel="Adelantar" laterLabel="Retrasar">
+      <ng-template neuDashboardTile="sales" label="Ventas"><text>1.240 €</text></ng-template>
+      <ng-template neuDashboardTile="orders" label="Pedidos"><text>36</text></ng-template>
+    </neu-dashboard-grid>`,
+})
+export class NativeDashboardDemo {
+  readonly order = signal<readonly string[]>(['sales', 'orders']);
 }

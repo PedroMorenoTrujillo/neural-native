@@ -518,5 +518,37 @@
     "example": "<neu-virtual-list [height]=\"360\" />",
     "inputs": "items, disabled, estimatedItemHeight, height, emptyLabel",
     "outputs": "selected, endReached"
+  },
+  {
+    "entry": "table",
+    "name": "Table",
+    "symbol": "NeuTableComponent",
+    "example": "<neu-table [columns]=\"columns\" [rows]=\"orders\" [(selection)]=\"orderId\" />",
+    "inputs": "columns, rows, query, sort, selection, emptyLabel, ascendingLabel, descendingLabel",
+    "outputs": "selectionChange, sortChange, selected"
+  },
+  {
+    "entry": "scheduler",
+    "name": "Scheduler",
+    "symbol": "NeuSchedulerComponent",
+    "example": "<neu-scheduler [events]=\"events\" [(date)]=\"date\" [(selection)]=\"eventId\" />",
+    "inputs": "events, date, locale, firstDay, view, selection, previousLabel, nextLabel, emptyLabel",
+    "outputs": "dateChange, selectionChange, selected"
+  },
+  {
+    "entry": "kanban",
+    "name": "Kanban",
+    "symbol": "NeuKanbanComponent",
+    "example": "<neu-kanban [columns]=\"lanes\" [(cards)]=\"cards\" (cardMove)=\"moved($event)\" />",
+    "inputs": "columns, cards, current, readonly, moveLabel, emptyLabel, fullLabel",
+    "outputs": "cardsChange, currentChange, cardMove"
+  },
+  {
+    "entry": "dashboard-grid",
+    "name": "Dashboard Grid",
+    "symbol": "NeuDashboardGridComponent",
+    "example": "<neu-dashboard-grid [(order)]=\"order\" [editing]=\"true\"><ng-template neuDashboardTile=\"sales\" label=\"Sales\"><text>$540</text></ng-template></neu-dashboard-grid>",
+    "inputs": "columns, minTileWidth, order, framed, editing, earlierLabel, laterLabel",
+    "outputs": "orderChange"
   }
 ]

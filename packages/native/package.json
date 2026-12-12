@@ -285,6 +285,22 @@
     "./uploader": {
       "types": "./dist/uploader/index.d.ts",
       "default": "./dist/uploader/index.js"
+    },
+    "./table": {
+      "types": "./dist/table/index.d.ts",
+      "default": "./dist/table/index.js"
+    },
+    "./scheduler": {
+      "types": "./dist/scheduler/index.d.ts",
+      "default": "./dist/scheduler/index.js"
+    },
+    "./kanban": {
+      "types": "./dist/kanban/index.d.ts",
+      "default": "./dist/kanban/index.js"
+    },
+    "./dashboard-grid": {
+      "types": "./dist/dashboard-grid/index.d.ts",
+      "default": "./dist/dashboard-grid/index.js"
     }
   },
   "files": [

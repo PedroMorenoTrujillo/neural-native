@@ -1,0 +1,60 @@
+# Adaptive components
+
+Use stable, unique string IDs for rows, events, cards, columns and dashboard tiles. Layout responds to the width of the containing native view, including when a tablet window is resized. Wrap a tall screen in a single scroll view.
+
+## Table
+
+Import `NeuTableComponent` and `NeuTableColumn` from `@neural-ui/native/table`. Use a numeric value for sorting and a separate formatter for presentation. The query searches displayed text. The component switches to labeled rows when columns do not fit. It renders all supplied rows, so pass a bounded page or use Virtual List for long feeds.
+
+```ts
+type Order = { id: string; client: string; total: number };
+
+const columns: NeuTableColumn<Order>[] = [
+  { key: 'client', label: 'Client', value: row => row.client },
+  {
+    key: 'total', label: 'Total', align: 'end',
+    value: row => row.total, format: row => '$' + row.total.toFixed(2),
+  },
+];
+```
+
+```html
+<neu-table [rows]="orders" [columns]="columns" [query]="search()"
+  [(sort)]="sort" [(selection)]="selectedId" />
+```
+
+## Scheduler
+
+Import `NeuSchedulerComponent` from `@neural-ui/native/scheduler`. Supply local calendar dates as YYYY-MM-DD and same-day times as HH:mm. The host app owns timezone conversion, recurring events and editing. Show overnight events separately. Invalid times and entries ending at or before their start are omitted.
+
+The default view shows one day's schedule on narrow screens and the week at 680 logical pixels or more. Set `view="day"` or `view="week"` to override. Changing days using the date strip clears the selected event.
+
+```html
+<neu-scheduler [events]="events" [(date)]="date" [(selection)]="eventId"
+  locale="es" previousLabel="Semana anterior" nextLabel="Semana siguiente"
+  emptyLabel="Sin citas" />
+```
+
+## Kanban
+
+Import `NeuKanbanComponent` from `@neural-ui/native/kanban`. Each card's `column` identifies its lane. Users select a card and choose a destination. The optional column `limit` prevents moving cards into a full lane. A successful move emits a new array and a `cardMove` with `id`, `from` and `to`. On narrow layouts, the board follows the moved card to its destination.
+
+```html
+<neu-kanban [columns]="lanes" [(cards)]="cards" [(current)]="lane"
+  (cardMove)="saveMove($event)" />
+```
+
+## Dashboard Grid
+
+Import both `NeuDashboardGridComponent` and `NeuDashboardTileDirective` from `@neural-ui/native/dashboard-grid`. Supply a template for each tile. Set `[framed]="false"` when the content provides its own title and surface. The label still names the movement controls. The app can persist the array of tile IDs emitted by `orderChange`.
+
+```html
+<neu-dashboard-grid [(order)]="order" [editing]="editing()">
+  <ng-template neuDashboardTile="sales" label="Sales" [span]="2">
+    <text>{{ sales() }}</text>
+  </ng-template>
+  <ng-template neuDashboardTile="visits" label="Visits">
+    <text>{{ visits() }}</text>
+  </ng-template>
+</neu-dashboard-grid>
+```
