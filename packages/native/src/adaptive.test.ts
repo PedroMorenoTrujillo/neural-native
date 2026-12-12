@@ -153,6 +153,8 @@ test('agenda expands to the week and collapses back onto the selected date', asy
   await fireEvent.layout(view, { width: 296, height: 600 });
   expect(day().props.minWidth).toBe(44);
   expect(day().props.width).toBe('22%');
+  await userEvent.setup().press(day());
+  expect(r.instance.selection()).toBe('a');
   expect(agenda().props.width).toBe('100%');
   await fireEvent.layout(view, { width: 320, height: 600 });
   expect(day().props.width).toBe(0);
@@ -189,4 +191,27 @@ test('tiles reflow from a single column up to the configured maximum', async () 
   expect(slot().props.width * 2 + grid.columnGap).toBe(360);
   await fireEvent.layout(view(), { width: 1440, height: 600 });
   expect(slot().props.width).toBe(352);
+});
+
+test('a stale move cannot bypass a read-only board, a full target or a disabled card', async () => {
+  const columns = [{ id: 'todo', label: 'Todo' }, { id: 'done', label: 'Done' }, { id: 'busy', label: 'Busy', limit: 0 }];
+  const card = { id: 'a', title: 'Release', column: 'todo' };
+  const r = await render(NeuKanbanComponent, { inputs: { columns, cards: [card] } });
+  const moved: string[] = [];
+  r.instance.cardMove.subscribe(event => moved.push(event.to));
+  for (const to of ['missing', 'busy', 'todo']) r.instance['move'](card, to);
+  r.instance['move']({ ...card, disabled: true }, 'done');
+  await r.rerender({ inputs: { readonly: true } });
+  r.instance['move'](card, 'done');
+  expect(r.instance.cards()).toEqual([card]);
+  expect(moved).toEqual([]);
+});
+
+test('dashboard rejects edits outside its bounds and normalizes a zero span', async () => {
+  const r = await render(NeuDashboardGridComponent, { inputs: { order: ['a'], editing: true } });
+  r.instance['move'](0, -1);
+  r.instance['move'](0, 1);
+  expect(r.instance.order()).toEqual(['a']);
+  r.instance['width'].set(360);
+  expect(r.instance['tileWidth'](0)).toBe('175px');
 });
