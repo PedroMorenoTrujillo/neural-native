@@ -11,7 +11,7 @@ import { NeuOption } from '../foundation/mobile.js';
 import { View, Text } from '@ng-native/components';
 import { NeuNativePressable as Pressable } from '../foundation/native-pressable.js';
 import { AnimatedStyle } from '@ng-native/components/animations';
-import { neuPresence } from '../foundation/motion.js';
+import { neuPresence, type NeuMotionStyle } from '../foundation/motion.js';
 import { NgIcon } from '@ng-native/icons';
 import { NEU_LIGHT_TOKENS, NEU_THEME } from '../foundation/index.js';
 
@@ -141,11 +141,11 @@ export class NeuSpeedDialComponent {
   readonly actions = input<readonly NeuSpeedDialAction[]>([]);
   readonly open = model(false);
   private readonly motion = neuPresence(this.open, true, false);
-  protected readonly actionsStyle = {
+  protected readonly actionsStyle: NeuMotionStyle = {
     opacity: this.motion.progress,
     transform: [{ translateY: this.motion.progress.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }],
   };
-  protected readonly symbolStyle = {
+  protected readonly symbolStyle: NeuMotionStyle = {
     transform: [{ rotate: this.motion.progress.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '45deg'] }) }],
   };
   readonly disabled = input(false, { transform: booleanAttribute });

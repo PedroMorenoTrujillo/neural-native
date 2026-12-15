@@ -22,7 +22,7 @@ import { Animated, AnimatedStyle, Easing } from '@ng-native/components/animation
 import { Accessibility, StatusBar } from '@ng-native/device';
 import { NeuThemeComponent } from '../theme/theme.js';
 import { NEU_THEME, NEU_LIGHT_TOKENS } from '../foundation/index.js';
-import { neuCrossfade, neuMotionDuration, neuPresence } from '../foundation/motion.js';
+import { neuCrossfade, neuMotionDuration, neuPresence, type NeuMotionStyle } from '../foundation/motion.js';
 import { NeuImageItem, clamp } from '../foundation/mobile.js';
 import { NeuIconButtonComponent } from '../icon-button/icon-button.js';
 import { NEU_CLOSE, NEU_CHEVRON_RIGHT } from '../foundation/icons.js';
@@ -156,8 +156,8 @@ export class NeuImageViewerComponent {
   protected readonly zoomIcon = ZOOM_ICON;
   protected readonly zoomOutIcon = ZOOM_OUT_ICON;
   readonly open = model(false);
-  protected readonly motion = neuPresence(this.open);
-  protected readonly viewerStyle = { opacity: this.motion.progress };
+  protected readonly motion: ReturnType<typeof neuPresence> = neuPresence(this.open);
+  protected readonly viewerStyle: NeuMotionStyle = { opacity: this.motion.progress };
   private readonly loadedUris = signal<ReadonlySet<string>>(new Set());
   private readonly entryReady = computed(() => this.failed() || this.loadedUris().has(this.current()?.uri ?? ''));
   private readonly imageEntry = neuPresence(computed(() => this.open() && this.entryReady()));
@@ -200,7 +200,7 @@ export class NeuImageViewerComponent {
   protected readonly current = computed<NeuImageItem | undefined>(
     () => this.items()[this.position()],
   );
-  protected readonly images = neuCrossfade(this.current, this.open, (a, b) => a.id === b.id && a.uri === b.uri, true);
+  protected readonly images: ReturnType<typeof neuCrossfade<NeuImageItem>> = neuCrossfade(this.current, this.open, (a, b) => a.id === b.id && a.uri === b.uri, true);
   protected readonly imageStyle = { ...this.images.incomingStyle, transform: [{ scale: this.zoomValue }] };
   protected readonly outgoingImageStyle = { ...this.images.settledStyle, transform: [{ scale: this.zoomValue }] };
   private readonly currentUri = computed(() => this.current()?.uri);

@@ -4,7 +4,7 @@ import { NgIcon } from '@ng-native/icons';
 import { AnimatedStyle } from '@ng-native/components/animations';
 import { NEU_CHEVRON_DOWN } from './icons.js';
 import { NEU_THEME, NEU_LIGHT_TOKENS } from './index.js';
-import { neuPresence } from './motion.js';
+import { neuPresence, type NeuMotionStyle } from './motion.js';
 
 /** Internal animated indicator; not part of the public component API. */
 @Component({
@@ -20,7 +20,7 @@ export class NeuAccordionIndicatorComponent {
   private readonly theme = inject(NEU_THEME, { optional: true });
   protected readonly color = computed(() => (this.theme?.() ?? NEU_LIGHT_TOKENS).muted);
   private readonly motion = neuPresence(this.open, true, false);
-  protected readonly rotation = {
+  protected readonly rotation: NeuMotionStyle = {
     transform: [{ rotate: this.motion.progress.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] }) }],
   };
 }

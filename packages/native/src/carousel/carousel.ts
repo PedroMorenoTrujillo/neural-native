@@ -119,7 +119,7 @@ export class NeuCarouselComponent {
   protected readonly current = computed<NeuImageItem | undefined>(
     () => this.items()[this.position()],
   );
-  protected readonly images = neuCrossfade(this.current, signal(true), (a, b) => a.id === b.id && a.uri === b.uri, true);
+  protected readonly images: ReturnType<typeof neuCrossfade<NeuImageItem>> = neuCrossfade(this.current, signal(true), (a, b) => a.id === b.id && a.uri === b.uri, true);
   protected readonly playbackDisabled = computed(() => this.cycleInterval() <= 0 || this.accessibility.reduceMotion() || (!this.loop() && this.position() >= this.items().length - 1));
   constructor() {
     effect(() => {

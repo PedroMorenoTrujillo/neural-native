@@ -18,7 +18,7 @@ import {
 } from '@ng-native/components';
 import { NeuNativePressable as Pressable } from '../foundation/native-pressable.js';
 import { AnimatedStyle } from '@ng-native/components/animations';
-import { neuPresence } from '../foundation/motion.js';
+import { neuPresence, type NeuMotionStyle } from '../foundation/motion.js';
 
 export type NeuBottomSheetHeight = 'auto' | 'sm' | 'md' | 'lg' | 'full';
 
@@ -86,9 +86,9 @@ export class NeuBottomSheetComponent {
   readonly open = model(false);
   // A hidden Modal has no native view tag until presentation. JS frames also
   // update the newly mounted backdrop instead of leaving its opacity at zero.
-  protected readonly motion = neuPresence(this.open, false);
-  protected readonly backdropStyle = { opacity: this.motion.progress };
-  protected readonly panelStyle = {
+  protected readonly motion: ReturnType<typeof neuPresence> = neuPresence(this.open, false);
+  protected readonly backdropStyle: NeuMotionStyle = { opacity: this.motion.progress };
+  protected readonly panelStyle: NeuMotionStyle = {
     transform: [{ translateY: this.motion.progress.interpolate({ inputRange: [0, 1], outputRange: [24, 0] }) }],
   };
   readonly title = input.required<string>();
