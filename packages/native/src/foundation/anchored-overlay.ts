@@ -5,7 +5,7 @@ import { HostEngine, type HostNode } from '@ng-native/fabric';
 import { Keyboard, SafeArea } from '@ng-native/device';
 import { anchoredLayout } from './anchored-layout.js';
 import { AnimatedStyle } from '@ng-native/components/animations';
-import { neuPresence } from './motion.js';
+import { neuPresence, type NeuMotionStyle } from './motion.js';
 
 /** Internal anchored surface shared by native popup controls. */
 @Component({
@@ -37,8 +37,8 @@ export class NeuAnchoredOverlayComponent {
   readonly open = model(false);
   // The popup is remeasured after its Modal mounts. JS frames keep opacity in sync
   // with those layout commits instead of reconnecting a native animation tag.
-  protected readonly motion = neuPresence(this.open, false);
-  protected readonly popupStyle = { opacity: this.motion.progress };
+  protected readonly motion: ReturnType<typeof neuPresence> = neuPresence(this.open, false);
+  protected readonly popupStyle: NeuMotionStyle = { opacity: this.motion.progress };
   readonly anchor = input<HostNode>();
   readonly closeLabel = input('Dismiss options');
   readonly minimumWidth = input(160);

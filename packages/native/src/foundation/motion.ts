@@ -5,13 +5,22 @@ import { HostEngine, type HostNode } from '@ng-native/fabric';
 import { snapshotNativeText } from './native-text-snapshot.ts';
 import { NEU_THEME, NEU_LIGHT_TOKENS } from './index.js';
 
+// Name the public animation shapes through Angular Native. RN 0.88 keeps
+// the underlying value and interpolation classes private in its declarations.
+type MotionValue = InstanceType<typeof Animated.Value>;
+type Interpolation = ReturnType<MotionValue['interpolate']>;
+export type NeuMotionStyle = {
+  opacity?: number | MotionValue | Interpolation;
+  transform?: Array<{ translateX: Interpolation } | { translateY: Interpolation } | { scale: Interpolation } | { rotate: Interpolation }>;
+};
+
 export function neuMotionDuration(configured: number, entering: boolean): number {
   const base = Number.isFinite(configured) ? configured : NEU_LIGHT_TOKENS.duration;
   return Math.max(0, Math.min(1000, base * (entering ? 1.8 : 1.5)));
 }
 
 /** Keep an outgoing native view alive until its closing animation has completed. */
-export function neuPresence(open: Signal<boolean>, nativeDriver = true, animateInitially = true) {
+export function neuPresence(open: Signal<boolean>, nativeDriver = true, animateInitially = true): { visible: Signal<boolean>; progress: MotionValue } {
   const accessibility = inject(Accessibility);
   const destroy = inject(DestroyRef);
   const theme = inject(NEU_THEME, { optional: true });
@@ -66,7 +75,13 @@ export function neuPresence(open: Signal<boolean>, nativeDriver = true, animateI
 }
 
 /** Keep the settled layer underneath the next one until its pixels are ready. */
-export function neuCrossfade<T>(current: Signal<T | undefined>, enabled: Signal<boolean>, same: (a: T, b: T) => boolean, waitForLoad = false) {
+export function neuCrossfade<T>(current: Signal<T | undefined>, enabled: Signal<boolean>, same: (a: T, b: T) => boolean, waitForLoad = false): {
+  outgoing: Signal<T | undefined>;
+  loaded: (item: T) => void;
+  incomingStyle: { opacity: MotionValue };
+  outgoingStyle: { opacity: Interpolation };
+  settledStyle: { opacity: number };
+} {
   const accessibility = inject(Accessibility);
   const destroy = inject(DestroyRef);
   const theme = inject(NEU_THEME, { optional: true });

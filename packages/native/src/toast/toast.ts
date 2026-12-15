@@ -11,7 +11,7 @@ import { View, Text } from '@ng-native/components';
 import { NeuNativePressable as Pressable } from '../foundation/native-pressable.js';
 import { AnimatedStyle } from '@ng-native/components/animations';
 import { NgIcon } from '@ng-native/icons';
-import { neuPresence } from '../foundation/motion.js';
+import { neuPresence, type NeuMotionStyle } from '../foundation/motion.js';
 import { NEU_CLOSE } from '../foundation/icons.js';
 import {
   NEU_LIGHT_TOKENS,
@@ -122,8 +122,8 @@ export class NeuToastComponent {
     neuTonePalette(this.theme?.() ?? NEU_LIGHT_TOKENS, this.tone()),
   );
   protected readonly closeIcon = NEU_CLOSE;
-  protected readonly motion = neuPresence(this.open);
-  protected readonly animationStyle = {
+  protected readonly motion: ReturnType<typeof neuPresence> = neuPresence(this.open);
+  protected readonly animationStyle: NeuMotionStyle = {
     opacity: this.motion.progress,
     transform: [
       {

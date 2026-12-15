@@ -11,7 +11,7 @@ import { Modal, View, Text, ScrollView, SafeAreaProvider, SafeAreaView, type Lay
 import { NeuNativePressable as Pressable } from '../foundation/native-pressable.js';
 import { AnimatedStyle } from '@ng-native/components/animations';
 import { NeuOption } from '../foundation/mobile.js';
-import { neuPresence } from '../foundation/motion.js';
+import { neuPresence, type NeuMotionStyle } from '../foundation/motion.js';
 
 @Component({
   selector: 'neu-sidebar',
@@ -67,13 +67,13 @@ export class NeuSidebarComponent {
   readonly navigate = output<string>();
   readonly opened = output<void>();
   readonly dismissed = output<void>();
-  protected readonly motion = neuPresence(this.open);
+  protected readonly motion: ReturnType<typeof neuPresence> = neuPresence(this.open);
   private readonly panelWidth = signal(0);
-  protected readonly drawerStyle = computed(() => ({
+  protected readonly drawerStyle = computed<NeuMotionStyle>(() => ({
     opacity: this.panelWidth() > 0 ? 1 : 0,
     transform: [{ translateX: this.motion.progress.interpolate({ inputRange: [0, 1], outputRange: [-this.panelWidth(), 0] }) }],
   }));
-  protected readonly backdropStyle = { opacity: this.motion.progress.interpolate({ inputRange: [0, 1], outputRange: [0, 0.36] }) };
+  protected readonly backdropStyle: NeuMotionStyle = { opacity: this.motion.progress.interpolate({ inputRange: [0, 1], outputRange: [0, 0.36] }) };
   protected measure(event: LayoutEvent): void {
     const width = event.nativeEvent.layout.width;
     if (Number.isFinite(width) && width > 0) this.panelWidth.set(width);

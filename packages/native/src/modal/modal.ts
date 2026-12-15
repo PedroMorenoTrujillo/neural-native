@@ -20,7 +20,7 @@ import {
 import { Accessibility, Screen } from '@ng-native/device';
 import { NeuNativePressable as Pressable } from '../foundation/native-pressable.js';
 import { AnimatedStyle } from '@ng-native/components/animations';
-import { neuPresence } from '../foundation/motion.js';
+import { neuPresence, type NeuMotionStyle } from '../foundation/motion.js';
 import { NgTemplateOutlet } from '@angular/common';
 import { NeuModalHeaderDirective, NeuModalFooterDirective } from './modal-templates.js';
 
@@ -103,9 +103,9 @@ export class NeuModalComponent {
   readonly open = model(false);
   // Prefilled fields can relayout while the native presentation is mounting.
   // JS frames keep the transition attached across those layout commits.
-  protected readonly motion = neuPresence(this.open, false);
-  protected readonly backdropStyle = { opacity: this.motion.progress };
-  protected readonly panelStyle = {
+  protected readonly motion: ReturnType<typeof neuPresence> = neuPresence(this.open, false);
+  protected readonly backdropStyle: NeuMotionStyle = { opacity: this.motion.progress };
+  protected readonly panelStyle: NeuMotionStyle = {
     transform: [
       { translateY: this.motion.progress.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) },
       { scale: this.motion.progress.interpolate({ inputRange: [0, 1], outputRange: [0.985, 1] }) },

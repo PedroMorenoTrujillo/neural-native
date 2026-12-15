@@ -133,7 +133,7 @@ export class NeuGalleryComponent {
     // intrinsic width dominate its flex row and squeeze the adjacent tile.
     columnWidth: Math.max(0, (this.measuredWidth() - this.resolvedGap() * (this.resolvedColumns() - 1)) / this.resolvedColumns()),
   }));
-  protected readonly motion = neuCrossfade(this.scene, signal(true), (a, b) =>
+  protected readonly motion: ReturnType<typeof neuCrossfade<GalleryScene>> = neuCrossfade(this.scene, signal(true), (a, b) =>
     a.groups === b.groups && a.layout === b.layout && a.gap === b.gap && a.radius === b.radius && a.ratio === b.ratio && a.captions === b.captions && a.columnWidth === b.columnWidth);
   protected readonly layers = computed(() => {
     const previous = this.motion.outgoing();
