@@ -51,7 +51,7 @@ cpSync(join(root, 'apps/consumer-test'), consumer, {
 // Compile, render and bundle every public catalogue entry from the tarball.
 // The examples import the package API; no library source is copied here.
 for (const file of ['catalogue.ts', 'catalogue-data.ts', 'slot-demos.ts', 'catalogue.test.ts']) {
-  cpSync(join(root, 'apps/showcase/src/app', file), join(consumer, 'src/app', file));
+  cpSync(join(root, 'tests/catalogue/src/app', file), join(consumer, 'src/app', file));
 }
 const consumerApp = join(consumer, 'src/app/app.ts');
 const appSource = readFileSync(consumerApp, 'utf8');

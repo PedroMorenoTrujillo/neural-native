@@ -25,10 +25,9 @@ import { NeuSpinnerComponent } from '@neural-ui/native/spinner';
 import { NeuDividerComponent } from '@neural-ui/native/divider';
 import { NeuThemeComponent } from '@neural-ui/native/theme';
 import { NEU_PLUS_ICON } from '@neural-ui/native/foundation';
-import { NativeCatalogueComponent } from './catalogue.js';
 
 @Component({
-  selector: 'app-root',
+  selector: 'interaction-test-host',
   imports: [
     SafeAreaProvider,
     SafeAreaView,
@@ -47,7 +46,6 @@ import { NativeCatalogueComponent } from './catalogue.js';
     NeuSpinnerComponent,
     NeuDividerComponent,
     NeuThemeComponent,
-    NativeCatalogueComponent,
   ],
   template: `
     <safe-area-provider>
@@ -74,9 +72,6 @@ import { NativeCatalogueComponent } from './catalogue.js';
               </view>
               <neu-divider />
               @switch (category()) {
-                @case ('Catálogo') {
-                  <native-catalogue />
-                }
                 @case ('Actions') {
                   <text class="section" accessibilityRole="header"
                     >Actions</text
@@ -223,11 +218,11 @@ import { NativeCatalogueComponent } from './catalogue.js';
     }
   `,
 })
-export class App {
+export class InteractionHost {
   protected readonly dark = signal(false);
   protected readonly count = signal(0);
-  protected readonly category = signal('Catálogo');
-  protected readonly categories = ['Catálogo', 'Actions', 'Forms', 'Display'];
+  protected readonly category = signal('Actions');
+  protected readonly categories = ['Actions', 'Forms', 'Display'];
   protected readonly plusIcon = NEU_PLUS_ICON;
   protected readonly increment = (value: number) => value + 1;
   protected readonly notes = signal('');

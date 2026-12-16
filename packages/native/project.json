@@ -38,7 +38,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "eslint packages/native/src apps/showcase/src apps/consumer-test/src && node tooling/check-source.mjs"
+        "command": "eslint packages/native/src tests/catalogue/src apps/consumer-test/src && node tooling/check-source.mjs"
       },
       "cache": true
     }

@@ -7,11 +7,10 @@
     "test": "nx test native",
     "typecheck": "nx typecheck native",
     "lint": "nx lint native",
-    "showcase": "nx start @neural-native/showcase",
     "verify:consumer": "node tooling/verify-consumer.mjs",
     "pack": "node tooling/pack-native.mjs",
-    "test:showcase": "nx test @neural-native/showcase",
-    "typecheck:showcase": "nx typecheck @neural-native/showcase"
+    "test:catalogue": "nx test @neural-native/catalogue-tests",
+    "typecheck:catalogue": "nx typecheck @neural-native/catalogue-tests"
   },
   "private": true,
   "devDependencies": {
@@ -46,7 +45,8 @@
   },
   "workspaces": [
     "packages/*",
-    "apps/*"
+    "apps/*",
+    "tests/catalogue"
   ],
   "overrides": {
     "nx": {

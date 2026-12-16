@@ -28,7 +28,7 @@ function identity() {
   const pkg = read('packages/native/package.json');
   const release = releaseIdentity(process.env.GITHUB_REF_NAME, pkg.version);
   if (pkg.name !== '@neural-ui/native' || pkg.private) throw new Error('Unexpected public package');
-  for (const file of ['package.json', 'apps/showcase/package.json', 'apps/consumer-test/package.json']) {
+  for (const file of ['package.json', 'tests/catalogue/package.json', 'apps/consumer-test/package.json']) {
     const data = read(file);
     if ((file === 'package.json' ? data.version : data.dependencies[pkg.name]) !== pkg.version) throw new Error('Version mismatch: ' + file);
   }
