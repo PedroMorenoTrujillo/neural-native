@@ -1,8 +1,7 @@
 {
-  "name": "@neural-native/showcase",
+  "name": "@neural-native/catalogue-tests",
   "version": "0.0.1",
   "private": true,
-  "main": "src/main.ts",
   "dependencies": {
     "@angular/common": "22.2.2",
     "@angular/core": "22.2.2",

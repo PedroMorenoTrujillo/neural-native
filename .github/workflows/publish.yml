@@ -32,8 +32,8 @@ jobs:
       - run: npx nx sync:check
       - run: node --test tooling/release-native.test.mjs tooling/publish-native.test.mjs
       - run: npx nx run-many -t build,typecheck,lint,test -p native --parallel=1
-      - run: npm run typecheck:showcase
-      - run: npm run test:showcase
+      - run: npm run typecheck:catalogue
+      - run: npm run test:catalogue
       - run: npm run verify:consumer
       - name: Pack and inspect the verified public artifact
         run: node tooling/release-native.mjs prepare

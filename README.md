@@ -114,7 +114,7 @@ import { NeuGalleryComponent } from '@neural-ui/native/gallery';
 | Data and media | Data View, Virtual List, Section List, Tree, Timeline, Avatar, Avatar Group, Stats Card, Carousel, Gallery, Image Viewer |
 | Feedback | Alert, Toast, Chip, Badge, Spinner, Progress Bar, Meter Group, Skeleton, Empty State, Notification Center |
 
-Theme and shared utilities have their own `@neural-ui/native/theme` and `@neural-ui/native/foundation` entries. See the [component catalogue](https://github.com/PedroMorenoTrujillo/neural-native/blob/main/docs/components.json) and [native examples](https://github.com/PedroMorenoTrujillo/neural-native/tree/main/apps/showcase/src/app).
+Theme and shared utilities have their own `@neural-ui/native/theme` and `@neural-ui/native/foundation` entries. See the [component catalogue](https://github.com/PedroMorenoTrujillo/neural-native/blob/main/docs/components.json) and [native examples](https://native.neuralui.org/).
 
 For virtualized search results and sticky group headings, see the [long and grouped lists guide](https://github.com/PedroMorenoTrujillo/neural-native/blob/main/docs/lists.md).
 
@@ -168,11 +168,11 @@ npm run build
 npm run typecheck
 npm run lint
 npm test
-npm run test:showcase
+npm run test:catalogue
 npm run verify:consumer
 ```
 
-`verify:consumer` installs the packed library in an isolated application, checks templates and interactions, and creates iOS and Android bundles. To explore the native catalogue, run `npm run showcase` and open it with a compatible native host.
+`verify:consumer` installs the packed library in an isolated application, checks templates and interactions, and creates iOS and Android bundles. Explore the [native catalogue](https://native.neuralui.org/) online.
 
 Generated build, coverage and verification outputs are ignored by Git and are not included in the npm package.
 

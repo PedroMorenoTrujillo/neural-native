@@ -47,9 +47,9 @@ jobs:
         if: steps.previous.outputs.match != 'pass'
       - run: npm test
         if: steps.previous.outputs.match != 'pass'
-      - run: npm run typecheck:showcase
+      - run: npm run typecheck:catalogue
         if: steps.previous.outputs.match != 'pass'
-      - run: npm run test:showcase
+      - run: npm run test:catalogue
         if: steps.previous.outputs.match != 'pass'
       - run: npm run verify:consumer
         if: steps.previous.outputs.match != 'pass'
