@@ -23,7 +23,7 @@ export class NeuCollapseComponent {
   readonly open = input(false);
   // Already-open content must start fully visible before its first native
   // measurement binds the animated height. User toggles still animate.
-  protected readonly motion = neuPresence(this.open, false, false);
+  protected readonly motion = neuPresence(this.open, false, false, true);
   private readonly height = signal(0);
   private readonly animatedHeight = new Animated.Value(0);
   private readonly accessibility = inject(Accessibility);

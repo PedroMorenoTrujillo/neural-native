@@ -88,3 +88,22 @@ test('commits masked text with the count of the native edit that produced it', a
     args: [1, '123-4', -1, -1],
   });
 });
+
+test.each([NeuInputComponent, NeuTextareaComponent])(
+  'keeps the native edit control disabled when only readonly remains: %s',
+  async (component) => {
+    const r = await render(component, {
+      inputs: { label: 'Locked', value: 'Fixed', readonly: true, disabled: true },
+    });
+    const field = () => screen.getByLabelText('Locked').props;
+    await r.rerender({ inputs: { disabled: false } });
+    // Android also maps accessibilityState.disabled to setEnabled. Clearing
+    // this flag after editable=false lets a read-only EditText open the IME.
+    expect(field().editable).toBe(false);
+    expect(field().accessibilityState).toMatchObject({ disabled: true });
+    expect(r.instance.disabled()).toBe(false);
+    await r.rerender({ inputs: { readonly: false } });
+    expect(field().editable).not.toBe(false);
+    expect(field().accessibilityState).not.toMatchObject({ disabled: true });
+  },
+);

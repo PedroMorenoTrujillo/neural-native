@@ -188,6 +188,8 @@ test('viewer keeps the settled photo until the latest requested photo loads', as
   const oldPhoto = () => nodes(r.fabric.find('ModalHostView')).find(node => node.props.accessible === false && JSON.stringify(node.props.source)?.includes('a.jpg'));
   expect(oldPhoto()).toBeTruthy();
   expect(oldPhoto()?.props.opacity).toBe(1);
+  expect(oldPhoto()?.props.fadeDuration).toBe(0);
+  expect(screen.getByRole('image', { name: photos[1]!.label }).props.fadeDuration).toBe(0);
   await r.rerender({ inputs: { index: 2 } });
   await fireEvent(screen.getByRole('image', { name: 'Team' }), 'load', {});
   await vi.waitFor(() => expect(oldPhoto()).toBeUndefined());
@@ -200,6 +202,8 @@ test('carousel keeps an opaque settled image until the latest slide has loaded',
   const previous = () => screen.getByRole('image', { name: r.instance.items()[r.instance.index()]!.label, exact: true }).parent!.children.find(node => node.props.accessible === false && JSON.stringify(node.props.source)?.includes('a.jpg'));
   await pause(160);
   expect(previous()?.props.opacity).toBe(1);
+  expect(previous()?.props.fadeDuration).toBe(0);
+  expect(screen.getByRole('image', { name: photos[1]!.label, exact: true }).props.fadeDuration).toBe(0);
   await r.rerender({ inputs: { index: 2 } });
   await fireEvent(screen.getByRole('image', { name: 'Team', exact: true }), 'load', {});
   await vi.waitFor(() => expect(previous()).toBeUndefined());
@@ -210,6 +214,7 @@ test('gallery keeps its previous layout inaccessible during a fade and settles a
   const r = await render(NeuGalleryComponent, { inputs: { items: photos, layout: 'grid' }, providers: [motionTheme(40)] });
   await r.rerender({ inputs: { layout: 'mosaic' } });
   const tile = screen.getByRole('button', { name: 'Workspace', exact: true });
+  expect(nodes(tile).find(n => JSON.stringify(n.props.source)?.includes('.jpg'))?.props.fadeDuration).toBe(0);
   const stage = tile.parent!.parent!.parent!;
   expect(stage.children).toHaveLength(2);
   expect(stage.children[0]!.props.pointerEvents).toBe('none');
@@ -276,4 +281,26 @@ test('image viewer owns a reversible status bar claim and supports a custom ligh
   await r.rerender({ inputs: { open: true } });
   cleanup();
   expect(release).toHaveBeenCalledTimes(3);
+});
+
+test('reduced motion holds the last slide until replacement without interpolating', async () => {
+  const r = await render(NeuCarouselComponent, {
+    inputs: { items: photos },
+    providers: [{
+      provide: Accessibility.SOURCE,
+      useValue: {
+        current: async () => ({ reduceMotion: true, screenReader: false, boldText: false, fontScale: 1 }),
+        subscribe: () => () => {}, announce: () => {},
+      },
+    }],
+  });
+  await settle();
+  await r.rerender({ inputs: { index: 1 } });
+  const image = () => screen.getByRole('image', { name: photos[1]!.label, exact: true });
+  const old = () => image().parent!.children.find(n => n.props.accessible === false && JSON.stringify(n.props.source)?.includes('a.jpg'));
+  expect(old()?.props.opacity).toBe(1);
+  await fireEvent(image(), 'load', {});
+  await settle();
+  expect(old()).toBeUndefined();
+  expect(image().props.opacity).toBe(1);
 });

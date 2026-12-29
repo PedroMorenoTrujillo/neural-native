@@ -20,7 +20,7 @@ export function neuMotionDuration(configured: number, entering: boolean): number
 }
 
 /** Keep an outgoing native view alive until its closing animation has completed. */
-export function neuPresence(open: Signal<boolean>, nativeDriver = true, animateInitially = true): { visible: Signal<boolean>; progress: MotionValue } {
+export function neuPresence(open: Signal<boolean>, nativeDriver = true, animateInitially = true, retainForBlur = false): { visible: Signal<boolean>; progress: MotionValue } {
   const accessibility = inject(Accessibility);
   const destroy = inject(DestroyRef);
   const theme = inject(NEU_THEME, { optional: true });
@@ -33,6 +33,7 @@ export function neuPresence(open: Signal<boolean>, nativeDriver = true, animateI
     const first = initial;
     initial = false;
     const entering = open(), reduced = accessibility.reduceMotion();
+    let awaitingBlur = false;
     if (!entering && visible()) untracked(() => {
       if (!host) return;
       // A submit button can clear the engine's focus record before closing the
@@ -45,6 +46,7 @@ export function neuPresence(open: Signal<boolean>, nativeDriver = true, animateI
           // Android can retain field focus when a presentation disappears.
           // End editing while its native view still exists, even without motion.
           engine.dispatchCommand(focused, 'blur');
+          awaitingBlur = retainForBlur;
           break;
         }
       }
@@ -54,6 +56,21 @@ export function neuPresence(open: Signal<boolean>, nativeDriver = true, animateI
     if (entering) visible.set(true);
     if ((first && !animateInitially) || reduced || duration === 0 || (!entering && !visible())) {
       progress.setValue(entering ? 1 : 0);
+      if (awaitingBlur) {
+        // The collapse is already hidden and non-interactive. Allow the native
+        // commit and its asynchronous blur event to reach the projected field.
+        const finish = () => {
+          if (!destroy.destroyed && !open()) visible.set(false);
+        };
+        if (typeof requestAnimationFrame === 'function') {
+          let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(finish); });
+          onCleanup(() => cancelAnimationFrame(frame));
+        } else {
+          const timer = setTimeout(finish, 32);
+          onCleanup(() => clearTimeout(timer));
+        }
+        return;
+      }
       visible.set(entering);
       return;
     }
@@ -94,16 +111,21 @@ export function neuCrossfade<T>(current: Signal<T | undefined>, enabled: Signal<
     const item = current(), open = enabled();
     const duration = Math.min(1000, neuMotionDuration(theme?.().duration ?? NEU_LIGHT_TOKENS.duration, true) * 4 / 3);
     const reduced = accessibility.reduceMotion();
-    const animate = open && wasEnabled && previous !== undefined && item !== undefined && !same(previous, item) && !reduced && duration > 0;
-    outgoing.set(animate ? previous : undefined);
+    const changed = open && wasEnabled && previous !== undefined && item !== undefined && !same(previous, item);
+    const animate = changed && !reduced && duration > 0;
+    const loaded = ready();
+    // With reduced motion, keep the old pixels until the native decoder reports completion.
+    const waiting = changed && waitForLoad && (!loaded || !same(loaded, item));
+    const hold = reduced && waiting;
+    outgoing.set(animate || hold ? previous : undefined);
     wasEnabled = open;
-    progress.setValue(animate ? 0 : 1);
+    progress.setValue(animate || hold ? 0 : 1);
+    if (hold) return;
     if (!animate) {
       previous = item;
       return;
     }
-    const loaded = ready();
-    if (waitForLoad && (!loaded || !same(loaded, item!))) return;
+    if (waiting) return;
     const animation = Animated.timing(progress, {
       toValue: 1, duration, easing: Easing.inOut(Easing.cubic), useNativeDriver: true, isInteraction: false,
     });

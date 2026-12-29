@@ -276,14 +276,19 @@ describe('presentation', () => {
     },
   );
   test('spinner publishes progress semantics', async () => {
-    await render(NeuSpinnerComponent, {
+    const result = await render(NeuSpinnerComponent, {
       inputs: { label: 'Saving', active: true },
     });
-    expect(
-      screen.getByRole('progressbar', { name: 'Saving' }).props[
-        'accessibilityState'
-      ],
-    ).toMatchObject({ busy: true });
+    const indicator = () => screen.getByRole('progressbar', { name: 'Saving' });
+    expect(indicator().props['accessible']).toBe(true);
+    expect(indicator().props['accessibilityState']).toMatchObject({
+      busy: true,
+    });
+    await result.rerender({ inputs: { active: false, showLabel: true } });
+    expect(indicator().props['accessible']).toBe(true);
+    expect(indicator().props['accessibilityState']).toMatchObject({
+      busy: false,
+    });
   });
   test('divider stays out of the accessibility tree', async () => {
     const result = await render(NeuDividerComponent);

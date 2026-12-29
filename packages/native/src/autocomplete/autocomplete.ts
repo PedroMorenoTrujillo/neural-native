@@ -30,7 +30,7 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
       [accessibilityHint]="fieldHint()"
       [attr.aria-required]="required() ? 'true' : null"
       [neuralValue]="query()"
-      [disabled]="disabled()"
+      [disabled]="disabled() || readonly()"
       [readonly]="readonly()"
       [invalid]="invalid()"
       [touched]="touched()"

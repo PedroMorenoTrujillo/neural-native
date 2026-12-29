@@ -35,7 +35,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
         <pressable class="carousel-stage" [accessibilityRole]="preview() ? 'button' : undefined" [accessible]="preview()"
           [accessibilityLabel]="item.label" [disabled]="!preview()" (press)="show()">
         @if (images.outgoing(); as previous) {
-          <image class="carousel-outgoing" [source]="{ uri: previous.uri }" resizeMode="contain"
+          <image class="carousel-outgoing" [source]="{ uri: previous.uri }" [fadeDuration]="0" resizeMode="contain"
             [accessible]="false" [accessibilityElementsHidden]="true" importantForAccessibility="no-hide-descendants"
             [animatedStyle]="images.settledStyle" pointerEvents="none" />
         }
@@ -44,7 +44,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
           class="hero"
           accessibilityRole="image"
           [source]="{ uri: photo.uri }"
-          resizeMode="contain"
+          [fadeDuration]="0" resizeMode="contain"
           [alt]="photo.label"
           [animatedStyle]="images.incomingStyle"
           (load)="images.loaded(photo)"
@@ -109,6 +109,8 @@ export class NeuCarouselComponent {
   private startX: number | undefined;
   private startY: number | undefined;
   private suppressPressUntil = 0;
+  // Fabric can dispatch a child's press before the parent receives touchEnd.
+  private pendingPreview = false;
   protected readonly cycleInterval = computed(() => {
     const value = this.autoplayInterval();
     return !Number.isFinite(value) ? 4000 : value <= 0 ? 0 : Math.max(1000, Math.min(60000, value));
@@ -143,6 +145,7 @@ export class NeuCarouselComponent {
     );
   }
   protected start(event: TouchEvent): void {
+    this.pendingPreview = false;
     this.touching.set(true);
     this.suppressPressUntil = 0;
     this.startX = event.nativeEvent.pageX;
@@ -163,14 +166,23 @@ export class NeuCarouselComponent {
     this.startX = undefined;
     this.startY = undefined;
     this.touching.set(false);
+    if (this.pendingPreview) {
+      this.pendingPreview = false;
+      this.show();
+    }
   }
   protected cancelTouch(): void {
+    this.pendingPreview = false;
     this.startX = undefined;
     this.startY = undefined;
     this.suppressPressUntil = Date.now() + 350;
     this.touching.set(false);
   }
   protected show(): void {
+    if (this.touching()) {
+      this.pendingPreview = true;
+      return;
+    }
     if (this.preview() && this.current() && Date.now() >= this.suppressPressUntil) this.open.set(true);
   }
 }

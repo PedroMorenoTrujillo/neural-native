@@ -106,7 +106,7 @@ function touchDistance(event: TouchEvent): number {
             } @else if (current(); as item) {
               @if (images.outgoing(); as previous) {
                 <image class="viewer-image" [animatedStyle]="outgoingImageStyle"
-                  [source]="{ uri: previous.uri }" resizeMode="contain"
+                  [source]="{ uri: previous.uri }" [fadeDuration]="0" resizeMode="contain"
                   [accessible]="false" pointerEvents="none"
                   [accessibilityElementsHidden]="true" importantForAccessibility="no-hide-descendants" />
               }
@@ -116,7 +116,7 @@ function touchDistance(event: TouchEvent): number {
                 [animatedStyle]="imageStyle"
                 accessibilityRole="image"
                 [source]="{ uri: photo.uri }"
-                resizeMode="contain"
+                [fadeDuration]="0" resizeMode="contain"
                 [alt]="photo.label"
                 (load)="imageLoaded(photo)"
                 (error)="imageFailed(photo)"

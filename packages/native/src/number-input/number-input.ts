@@ -36,7 +36,7 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
         [neuralValue]="displayText()"
         [accessibilityLabel]="label()"
         keyboardType="decimal-pad"
-        [disabled]="disabled()"
+        [disabled]="disabled() || readonly()"
         [readonly]="readonly()"
         (neuralValueChange)="edit($event)"
         (touch)="finishEdit()"

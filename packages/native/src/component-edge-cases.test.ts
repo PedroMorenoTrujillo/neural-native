@@ -182,6 +182,23 @@ test('calendar remains renderable when an external month is malformed', async ()
   expect(invoke(r.instance, 'monthLabel')).toBe('invalid');
 });
 
+test('carousel defers a native press delivered before the parent touch end', async () => {
+  const r = await render(NeuCarouselComponent, { inputs: { items: images } });
+  invoke(r.instance, 'start', touch(100));
+  invoke(r.instance, 'show');
+  invoke(r.instance, 'end', touch(20));
+  expect(r.instance.index()).toBe(1);
+  expect(r.instance.open()).toBe(false);
+  invoke(r.instance, 'start', touch(70));
+  invoke(r.instance, 'show');
+  invoke(r.instance, 'cancelTouch');
+  expect(r.instance.open()).toBe(false);
+  invoke(r.instance, 'start', touch(70));
+  invoke(r.instance, 'show');
+  invoke(r.instance, 'end', touch(73));
+  expect(r.instance.open()).toBe(true);
+});
+
 test('carousel requires a completed horizontal swipe and supports swiping in both directions', async () => {
   const r = await render(NeuCarouselComponent, { inputs: { items: images } });
   invoke(r.instance, 'end', touch(20));
