@@ -111,16 +111,21 @@ export function neuCrossfade<T>(current: Signal<T | undefined>, enabled: Signal<
     const item = current(), open = enabled();
     const duration = Math.min(1000, neuMotionDuration(theme?.().duration ?? NEU_LIGHT_TOKENS.duration, true) * 4 / 3);
     const reduced = accessibility.reduceMotion();
-    const animate = open && wasEnabled && previous !== undefined && item !== undefined && !same(previous, item) && !reduced && duration > 0;
-    outgoing.set(animate ? previous : undefined);
+    const changed = open && wasEnabled && previous !== undefined && item !== undefined && !same(previous, item);
+    const animate = changed && !reduced && duration > 0;
+    const loaded = ready();
+    // With reduced motion, keep the old pixels until the native decoder reports completion.
+    const waiting = changed && waitForLoad && (!loaded || !same(loaded, item));
+    const hold = reduced && waiting;
+    outgoing.set(animate || hold ? previous : undefined);
     wasEnabled = open;
-    progress.setValue(animate ? 0 : 1);
+    progress.setValue(animate || hold ? 0 : 1);
+    if (hold) return;
     if (!animate) {
       previous = item;
       return;
     }
-    const loaded = ready();
-    if (waitForLoad && (!loaded || !same(loaded, item!))) return;
+    if (waiting) return;
     const animation = Animated.timing(progress, {
       toValue: 1, duration, easing: Easing.inOut(Easing.cubic), useNativeDriver: true, isInteraction: false,
     });

@@ -282,3 +282,25 @@ test('image viewer owns a reversible status bar claim and supports a custom ligh
   cleanup();
   expect(release).toHaveBeenCalledTimes(3);
 });
+
+test('reduced motion holds the last slide until replacement without interpolating', async () => {
+  const r = await render(NeuCarouselComponent, {
+    inputs: { items: photos },
+    providers: [{
+      provide: Accessibility.SOURCE,
+      useValue: {
+        current: async () => ({ reduceMotion: true, screenReader: false, boldText: false, fontScale: 1 }),
+        subscribe: () => () => {}, announce: () => {},
+      },
+    }],
+  });
+  await settle();
+  await r.rerender({ inputs: { index: 1 } });
+  const image = () => screen.getByRole('image', { name: photos[1]!.label, exact: true });
+  const old = () => image().parent!.children.find(n => n.props.accessible === false && JSON.stringify(n.props.source)?.includes('a.jpg'));
+  expect(old()?.props.opacity).toBe(1);
+  await fireEvent(image(), 'load', {});
+  await settle();
+  expect(old()).toBeUndefined();
+  expect(image().props.opacity).toBe(1);
+});
