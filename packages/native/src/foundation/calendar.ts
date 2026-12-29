@@ -23,7 +23,9 @@ export function monthCells(
     const d = new Date(start);
     d.setUTCDate(i - offset + 1);
     return {
-      date: d.toISOString().slice(0, 10),
+      // Keep the signed six-digit year on overflow days. These cells are
+      // disabled by isoDate, but still need unique keys for the grid.
+      date: d.toISOString().split('T')[0],
       day: d.getUTCDate(),
       current: d.getUTCMonth() === start.getUTCMonth(),
     };
