@@ -39,7 +39,7 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
         [autoCorrect]="false"
         [spellCheck]="false"
         [caretHidden]="true"
-        [disabled]="disabled()"
+        [disabled]="disabled() || readonly()"
         [readonly]="readonly()"
         [invalid]="invalid()"
         [touched]="touched()"

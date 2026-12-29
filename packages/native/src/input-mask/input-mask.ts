@@ -57,7 +57,7 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
       [accessibilityLabelledBy]="label() ? labelNativeId : undefined"
       [accessibilityHint]="fieldHint()"
       [attr.aria-required]="required() ? 'true' : null"
-      [disabled]="disabled()"
+      [disabled]="disabled() || readonly()"
       [readonly]="readonly()"
       [invalid]="invalid()"
       [touched]="touched()"

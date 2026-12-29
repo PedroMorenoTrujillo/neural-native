@@ -34,7 +34,7 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
         autoComplete="current-password"
         [autoCorrect]="false"
         autoCapitalize="none"
-        [disabled]="disabled()"
+        [disabled]="disabled() || readonly()"
         [readonly]="readonly()"
         [invalid]="invalid()"
         [touched]="touched()"

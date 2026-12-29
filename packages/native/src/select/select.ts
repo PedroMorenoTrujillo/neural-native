@@ -72,7 +72,7 @@ import { NeuSelectItemDirective, NeuSelectSelectedDirective } from './select-tem
           (neuralValueChange)="query.set($event)"
           [accessibilityLabel]="searchLabel()" [placeholder]="searchPlaceholder()"
           [placeholderTextColor]="chevronColor()"
-          [disabled]="disabled()" [readonly]="readonly()" />
+          [disabled]="disabled() || readonly()" [readonly]="readonly()" />
       }
       <neu-listbox
         appearance="plain"

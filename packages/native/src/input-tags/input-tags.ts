@@ -39,7 +39,7 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
         [accessibilityLabel]="label()"
         [placeholder]="placeholder()"
         [placeholderTextColor]="mutedColor()"
-        [disabled]="disabled()"
+        [disabled]="disabled() || readonly()"
         [readonly]="readonly()"
         (submitEditing)="add()" /><neu-icon-button
         [svg]="plus"

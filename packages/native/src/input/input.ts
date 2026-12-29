@@ -31,7 +31,7 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
         [attr.aria-required]="required() ? 'true' : null"
         [placeholder]="placeholder()"
         [placeholderTextColor]="mutedColor()"
-        [disabled]="disabled()"
+        [disabled]="disabled() || readonly()"
         [readonly]="readonly()"
         [invalid]="invalid()"
         [touched]="touched()"
