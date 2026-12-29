@@ -2,6 +2,9 @@ import { signal, type Type } from '@angular/core';
 import { Accessibility, StatusBar } from '@ng-native/device';
 import { cleanup, fireEvent, render, screen, settle, userEvent, type FakeFabricNode } from '@ng-native/testing';
 import { afterEach, expect, test, vi } from 'vitest';
+import { NeuProgressBarComponent } from './progress-bar/progress-bar.ts';
+import { NeuMeterGroupComponent } from './meter-group/meter-group.ts';
+import { Animated } from '@ng-native/components/animations';
 import { NeuAlertComponent } from './alert/alert.ts';
 import { NeuModalComponent } from './modal/modal.ts';
 import { NeuBottomSheetComponent } from './bottom-sheet/bottom-sheet.ts';
@@ -303,4 +306,81 @@ test('reduced motion holds the last slide until replacement without interpolatin
   await settle();
   expect(old()).toBeUndefined();
   expect(image().props.opacity).toBe(1);
+});
+
+test('progress reverses in place and stops instantly on reduced motion', async () => {
+  const reduced = signal(false);
+  const timing = vi.spyOn(Animated, 'timing');
+  try {
+    const r = await render(NeuProgressBarComponent, {
+      inputs: { label: 'Files', value: 25 },
+      providers: [motionTheme(120), { provide: Accessibility, useValue: { reduceMotion: reduced } }],
+    });
+    expect(timing).not.toHaveBeenCalled();
+    await r.rerender({ inputs: { value: 75 } });
+    const [bar, config] = timing.mock.calls[0];
+    expect(config).toMatchObject({ duration: 216, useNativeDriver: false, toValue: 75 });
+    const stop = vi.spyOn(timing.mock.results[0].value, 'stop');
+    await r.rerender({ inputs: { value: 18 } });
+    expect(stop).toHaveBeenCalled();
+    expect(timing.mock.calls[1][0]).toBe(bar);
+    expect(screen.getByRole('progressbar').props.accessibilityValue).toMatchObject({ now: 18 });
+    reduced.set(true);
+    await settle();
+    await r.rerender({ inputs: { value: 95 } });
+    expect(timing).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole('progressbar').props.accessibilityValue).toMatchObject({ now: 95 });
+  } finally {
+    timing.mockRestore();
+  }
+});
+
+test('meter changes only the affected segment and respects zero duration', async () => {
+  const theme = signal({ ...NEU_LIGHT_TOKENS, duration: 120 });
+  const items = (value: number) => [{ id: 'a', label: 'Used', value }, { id: 'b', label: 'Reserved', value: 20 }];
+  const timing = vi.spyOn(Animated, 'timing');
+  try {
+    const r = await render(NeuMeterGroupComponent, {
+      inputs: { items: items(10), max: 100 }, providers: [{ provide: NEU_THEME, useValue: theme }],
+    });
+    await r.rerender({ inputs: { items: items(50) } });
+    expect(timing).toHaveBeenCalledTimes(1);
+    expect(timing.mock.calls[0][1]).toMatchObject({ toValue: 50, duration: 216 });
+    theme.set({ ...NEU_LIGHT_TOKENS, duration: 0 });
+    await r.rerender({ inputs: { items: items(35) } });
+    expect(timing).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('progressbar', { name: 'Used' }).props.accessibilityValue).toMatchObject({ now: 35 });
+  } finally {
+    timing.mockRestore();
+  }
+});
+
+test('progress observes the web motion preference when the device bridge does not report it', async () => {
+  let matches = false;
+  let update: (() => void) | undefined;
+  vi.stubGlobal('matchMedia', () => ({
+    get matches() { return matches; },
+    addEventListener: (_event: string, listener: () => void) => { update = listener; },
+    removeEventListener: () => { update = undefined; },
+  }));
+  const timing = vi.spyOn(Animated, 'timing');
+  try {
+    const r = await render(NeuProgressBarComponent, {
+      inputs: { label: 'Files', value: 10 },
+      providers: [motionTheme(120), { provide: Accessibility, useValue: { reduceMotion: signal(false) } }],
+    });
+    await r.rerender({ inputs: { value: 25 } });
+    expect(timing).toHaveBeenCalledTimes(1);
+    const stop = vi.spyOn(timing.mock.results[0].value, 'stop');
+    matches = true;
+    update?.();
+    await settle();
+    expect(stop).toHaveBeenCalled();
+    await r.rerender({ inputs: { value: 75 } });
+    expect(timing).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('progressbar').props.accessibilityValue).toMatchObject({ now: 75 });
+  } finally {
+    timing.mockRestore();
+    vi.unstubAllGlobals();
+  }
 });

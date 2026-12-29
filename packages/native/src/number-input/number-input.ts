@@ -7,8 +7,9 @@ import {
   computed,
   effect,
   signal,
+  viewChild,
 } from '@angular/core';
-import { View, Text } from '@ng-native/components';
+import { View, Text, type SelectionChangeEvent } from '@ng-native/components';
 import { NeuNativePressable as Pressable } from '../foundation/native-pressable.js';
 import { NeuNativeTextInput as TextInput } from '../foundation/native-text-input.js';
 import { bounded, stepBounded } from '../foundation/mobile.js';
@@ -31,7 +32,8 @@ import { NeuNativeTextSyncDirective } from '../foundation/native-text-sync.js';
       ><text-input
         neuSyncText
         #textSync="neuSyncText"
-        (changeText)="textSync.synchronize()"
+        (selectionChange)="rememberSelection($event)"
+        (changeText)="synchronize(textSync)"
         class="control grow"
         [neuralValue]="displayText()"
         [accessibilityLabel]="label()"
@@ -85,11 +87,33 @@ export class NeuNumberInputComponent {
     this.draft.set(null);
     this.commit(stepBounded(this.value(), this.min(), this.max(), this.step(), direction));
   }
+  private readonly field = viewChild(TextInput);
+  private selection?: { start: number; end: number };
+  private rejected = false;
+
+  protected rememberSelection(event: SelectionChangeEvent): void {
+    this.selection = event.nativeEvent.selection;
+  }
+
+  protected synchronize(sync: NeuNativeTextSyncDirective): void {
+    const restore = this.rejected ? this.selection : undefined;
+    this.rejected = false;
+    sync.synchronize();
+    // Replacing a rejected buffer can otherwise move the caret to the end.
+    if (restore) this.field()?.setSelection(restore.start, restore.end);
+  }
+
   protected edit(text: string): void {
     if (this.unavailable()) return;
-    const decimal = text.trim().replace(',', '.');
+    // Reject the whole edit: interpreting a paste like "1e2" as "12" changes its meaning.
+    // Keep an empty field, a leading sign and an unfinished decimal editable.
+    this.rejected = true;
+    if (!/^[+-]?\d*(?:[.,]\d*)?$/.test(text)) return;
+    const decimal = text.replace(',', '.');
     const n = Number(decimal);
-    const valid = /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(decimal) && Number.isFinite(n);
+    const valid = /\d/.test(decimal);
+    if (valid && !Number.isFinite(n)) return;
+    this.rejected = false;
     const value = valid ? bounded(n, this.min(), this.max(), this.step()) : this.value();
     // Preserve blanks, signs and partial decimals while editing. The numeric
     // model stays bounded; blur or a step action restores its canonical text.
@@ -97,6 +121,7 @@ export class NeuNumberInputComponent {
     if (valid) this.commit(value);
   }
   protected finishEdit(): void {
+    this.selection = undefined;
     this.draft.set(null);
     if (!this.unavailable()) this.touch.emit();
   }

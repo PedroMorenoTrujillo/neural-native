@@ -53,3 +53,35 @@ test('external resets discard stale numeric drafts and step actions restore cano
   await settle();
   expect(r.instance.value()).toBe(3);
 });
+
+test('invalid edits restore the accepted draft before blur using the latest native counter', async () => {
+  const r = await render(NeuNumberInputComponent, {
+    inputs: { label: 'Quantity', value: 2, min: -10, max: 10, step: 0.5 },
+  });
+  const field = () => screen.getByLabelText('Quantity');
+  r.fabric.emit(field(), 'topFocus', {});
+  let eventCount = 0;
+  async function edit(text: string) {
+    r.fabric.emit(field(), 'topChange', { text, eventCount: ++eventCount });
+    await settle();
+  }
+  const commands = () => r.fabric.commands.filter(c => c.name === 'setTextAndSelection');
+  for (const text of ['2a', '1e2', '2 3', '3..2', '4,5.', '3-4', '€5', '12kg', '++']) {
+    await edit(text);
+    expect(commands().at(-1)?.args).toEqual([eventCount, '2', -1, -1]);
+    expect(r.instance.value()).toBe(2);
+  }
+  const count = commands().length;
+  for (const text of ['', '-', '-,', '-,5']) await edit(text);
+  expect(commands()).toHaveLength(count);
+  expect(r.instance.value()).toBe(-0.5);
+  await edit('-,5a');
+  expect(commands().at(-1)?.args).toEqual([eventCount, '-,5', -1, -1]);
+  r.fabric.emit(field(), 'topSelectionChange', { selection: { start: 1, end: 3 } });
+  await edit('-x');
+  expect(commands().at(-1)?.args).toEqual([eventCount, null, 1, 3]);
+  await edit('+3.5');
+  expect(r.instance.value()).toBe(3.5);
+  await edit('123');
+  expect(r.instance.value()).toBe(10);
+});

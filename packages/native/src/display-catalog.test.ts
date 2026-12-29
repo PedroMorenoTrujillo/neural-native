@@ -210,6 +210,11 @@ test('speed dial toggles inline actions, closes on activation and refuses disabl
   expect(screen.queryByRole('button', { name: 'New note' })).toBeNull();
   await userEvent.setup().press(screen.getByRole('button', { name: 'Create' }));
   expect(r.fabric.find('ModalHostView')).toBeFalsy();
+  const action = screen.getByRole('button', { name: 'New note' });
+  expect(action.children).toHaveLength(2);
+  for (const child of action.children) {
+    expect(child.props).toMatchObject({ borderWidth: 1, borderColor: 'rgb(89, 100, 119)' });
+  }
   expect(
     screen.getByRole('button', { name: 'Create' }).props.accessibilityState,
   ).toMatchObject({ expanded: true });
