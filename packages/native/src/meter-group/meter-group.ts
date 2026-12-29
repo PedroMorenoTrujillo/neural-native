@@ -6,11 +6,13 @@ import {
   NEU_THEME,
   type NeuTone,
 } from '../foundation/index.js';
+import { AnimatedStyle } from '@ng-native/components/animations';
+import { NeuProgressFillDirective } from '../foundation/progress-fill.js';
 import { neuTonePalette } from '../foundation/tone.js';
 
 @Component({
   selector: 'neu-meter-group',
-  imports: [View, Text],
+  imports: [View, Text, AnimatedStyle, NeuProgressFillDirective],
   template: `<view class="stack" [accessibilityLabel]="label()">
     @for (item of segments(); track item.id) {
       <view class="stack"
@@ -22,7 +24,9 @@ import { neuTonePalette } from '../foundation/tone.js';
           [accessibilityValue]="{ min: 0, max: 100, now: item.percent }"
           ><view
             class="fill"
-            [style.width]="item.percent + '%'"
+            #fill="neuProgressFill"
+            [neuProgressFill]="item.percent"
+            [animatedStyle]="fill.style"
             [style.backgroundColor]="color()" /></view
       ></view>
     }

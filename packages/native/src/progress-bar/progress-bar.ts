@@ -6,11 +6,13 @@ import {
   NEU_THEME,
   type NeuTone,
 } from '../foundation/index.js';
+import { AnimatedStyle } from '@ng-native/components/animations';
+import { NeuProgressFillDirective } from '../foundation/progress-fill.js';
 import { neuTonePalette } from '../foundation/tone.js';
 
 @Component({
   selector: 'neu-progress-bar',
-  imports: [View, Text],
+  imports: [View, Text, AnimatedStyle, NeuProgressFillDirective],
   template: `<view class="stack"
     ><text class="label">{{ label() }} · {{ percent() }}%</text
     ><view
@@ -20,7 +22,9 @@ import { neuTonePalette } from '../foundation/tone.js';
       [accessibilityValue]="{ min: 0, max: 100, now: percent() }"
       ><view
         class="fill"
-        [style.width]="percent() + '%'"
+        #fill="neuProgressFill"
+        [neuProgressFill]="percent()"
+        [animatedStyle]="fill.style"
         [style.backgroundColor]="color()" /></view
   ></view>`,
   styleUrl: '../foundation/mobile.css',

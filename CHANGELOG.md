@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-beta.26 - 2026-12-29
+
+- Outline Speed Dial actions and labels for better contrast in light and dark themes.
+- Reject invalid Number Input edits and pastes immediately while preserving the text selection.
+- Animate Progress Bar and Meter Group updates from the current fill level, including interrupted transitions. Respect reduced motion on the web.
+
 ## 0.1.0-beta.25 - 2026-12-29
 
 - Keep read-only fields locked when they are re-enabled. Blur focused controls before collapsing their container with motion disabled.

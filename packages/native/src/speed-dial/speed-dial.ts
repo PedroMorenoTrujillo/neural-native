@@ -90,12 +90,17 @@ export interface NeuSpeedDialAction extends NeuOption {
       gap: 12px;
       min-height: 48px;
     }
+    .action-label,
+    .action-circle {
+      border-width: 1px;
+      border-color: var(--neu-muted, #596477);
+    }
     .action-label {
       flex-shrink: 1;
       font-size: 14px;
       color: var(--neu-text, #172033);
       background-color: var(--neu-surface, #ffffff);
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 8px;
     }
     .action-circle {
