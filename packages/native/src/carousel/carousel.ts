@@ -35,7 +35,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
         <pressable class="carousel-stage" [accessibilityRole]="preview() ? 'button' : undefined" [accessible]="preview()"
           [accessibilityLabel]="item.label" [disabled]="!preview()" (press)="show()">
         @if (images.outgoing(); as previous) {
-          <image class="carousel-outgoing" [source]="{ uri: previous.uri }" resizeMode="contain"
+          <image class="carousel-outgoing" [source]="{ uri: previous.uri }" [fadeDuration]="0" resizeMode="contain"
             [accessible]="false" [accessibilityElementsHidden]="true" importantForAccessibility="no-hide-descendants"
             [animatedStyle]="images.settledStyle" pointerEvents="none" />
         }
@@ -44,7 +44,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
           class="hero"
           accessibilityRole="image"
           [source]="{ uri: photo.uri }"
-          resizeMode="contain"
+          [fadeDuration]="0" resizeMode="contain"
           [alt]="photo.label"
           [animatedStyle]="images.incomingStyle"
           (load)="images.loaded(photo)"

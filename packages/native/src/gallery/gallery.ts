@@ -64,7 +64,7 @@ type GalleryScene = {
             [style.aspectRatio]="tileRatio(tile.index, layer.scene)"
             [style.borderRadius]="layer.scene.radius"
             [source]="{ uri: tile.item.uri }"
-            resizeMode="cover"
+            [fadeDuration]="0" resizeMode="cover"
             [alt]="tile.item.label"
           /> }
           @if (layer.scene.captions) {
