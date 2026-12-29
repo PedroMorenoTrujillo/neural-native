@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-beta.25 - 2026-12-29
+
+- Keep read-only fields locked when they are re-enabled. Blur focused controls before collapsing their container with motion disabled.
+- Make the final tab reachable in long tab lists and expose the busy state of Spinner to assistive technology.
+- Prevent a carousel swipe from opening a preview. Keep the current image visible until its replacement loads with reduced motion and avoid conflicting Android fades.
+- Keep anchored popup fades stable when the content changes height and preserve distinct calendar cells at year boundaries.
+
 ## 0.1.0-beta.24 - 2026-12-15
 
 - Support Angular Native 0.34.x alongside 0.33.x. Keep all @ng-native packages on the same release.

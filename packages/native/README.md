@@ -6,7 +6,7 @@
 
 Neural Native brings the Neural visual language to [Angular Native](https://ng-native.com) with Angular signals, typed APIs, shared themes and modular imports.
 
-**Beta: `0.1.0-beta.24`.** APIs and framework compatibility may change before 1.0. Keep your Angular Native packages on the same release and commit your application lockfile.
+**Beta: `0.1.0-beta.25`.** APIs and framework compatibility may change before 1.0. Keep your Angular Native packages on the same release and commit your application lockfile.
 
 ## Documentation
 
@@ -22,10 +22,10 @@ Start with the compatible Angular Native template:
 ```sh
 npx create-expo-app@latest my-neural-app --template @ng-native/template@0.34.1
 cd my-neural-app
-npm install @neural-ui/native@beta
+npm install @neural-ui/native
 ```
 
-In an existing Angular Native 0.33.x or 0.34.x application, run only the last command. The beta is published under the npm `beta` tag; `@beta` is intentional. For Angular Native 0.32.x, use Neural Native 0.1.0-beta.16. For Angular Native 0.31.x, use Neural Native 0.1.0-beta.15. For Angular Native 0.30.x, use Neural Native 0.1.0-beta.14. For Angular Native 0.29.x, use Neural Native 0.1.0-beta.13. Applications on Angular Native 0.27.0 can keep Neural Native 0.1.0-beta.11. Applications on Angular Native 0.21.0 should keep Neural Native 0.1.0-beta.6. Applications on Angular Native 0.19.2 should keep Neural Native 0.1.0-beta.5. Applications on Angular Native 0.18.2 should keep Neural Native 0.1.0-beta.2 until they update the framework.
+In an existing Angular Native 0.33.x or 0.34.x application, run only the last command. For Angular Native 0.32.x, use Neural Native 0.1.0-beta.16. For Angular Native 0.31.x, use Neural Native 0.1.0-beta.15. For Angular Native 0.30.x, use Neural Native 0.1.0-beta.14. For Angular Native 0.29.x, use Neural Native 0.1.0-beta.13. Applications on Angular Native 0.27.0 can keep Neural Native 0.1.0-beta.11. Applications on Angular Native 0.21.0 should keep Neural Native 0.1.0-beta.6. Applications on Angular Native 0.19.2 should keep Neural Native 0.1.0-beta.5. Applications on Angular Native 0.18.2 should keep Neural Native 0.1.0-beta.2 until they update the framework.
 
 ### Compatibility
 
@@ -191,7 +191,7 @@ Neural Native ofrece componentes Angular nativos para iOS y Android. Usa **Angul
 ```sh
 npx create-expo-app@latest mi-app-neural --template @ng-native/template@0.34.1
 cd mi-app-neural
-npm install @neural-ui/native@beta
+npm install @neural-ui/native
 ```
 
 En iOS, Angular Native 0.34.x requiere una versión de React Native con `UIManager.addOnSurfaceStartCallback`. Usa Expo 58.1.2 y React Native 0.88.2. Si sigues con Expo 57 y React Native 0.86.3, mantén Angular Native 0.33.x.
