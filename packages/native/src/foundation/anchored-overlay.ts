@@ -14,13 +14,12 @@ import { neuPresence, type NeuMotionStyle } from './motion.js';
   template: `<modal [supportedOrientations]="['portrait', 'landscape']" [visible]="motion.visible()" [transparent]="true" animationType="none"
     presentationStyle="overFullScreen" [statusBarTranslucent]="false"
     (requestClose)="open.set(false)" (show)="measure()">
-    <view class="overlay-root" [collapsable]="false" (layout)="layout($event)"
+    <view class="overlay-root" [animatedStyle]="popupStyle" [collapsable]="false" (layout)="layout($event)"
       [pointerEvents]="open() ? 'auto' : 'none'" [accessibilityElementsHidden]="!open()"
       [importantForAccessibility]="open() ? 'auto' : 'no-hide-descendants'">
       <pressable class="overlay-dismiss" accessibilityRole="button"
         [accessibilityLabel]="closeLabel()" (press)="open.set(false)" />
       <view class="overlay-popup" [style.left]="position().left" [style.width]="position().width"
-        [animatedStyle]="popupStyle"
         [style.top]="position().top" [style.bottom]="position().bottom"
         [style.height]="popupHeight()"
         [style.maxHeight]="position().height" [accessibilityViewIsModal]="open()">
@@ -35,8 +34,8 @@ import { neuPresence, type NeuMotionStyle } from './motion.js';
 })
 export class NeuAnchoredOverlayComponent {
   readonly open = model(false);
-  // The popup is remeasured after its Modal mounts. JS frames keep opacity in sync
-  // with those layout commits instead of reconnecting a native animation tag.
+  // Keep opacity off the popup. Updating its height after expansion can otherwise
+  // replay an intermediate animated style on Fabric, even after the fade finishes.
   protected readonly motion: ReturnType<typeof neuPresence> = neuPresence(this.open, false);
   protected readonly popupStyle: NeuMotionStyle = { opacity: this.motion.progress };
   readonly anchor = input<HostNode>();
