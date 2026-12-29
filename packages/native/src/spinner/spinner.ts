@@ -17,6 +17,7 @@ import { neuTonePalette } from '../foundation/tone.js';
   imports: [ActivityIndicator, Text, View],
   template: `<view
     class="row"
+    [accessible]="true"
     accessibilityRole="progressbar"
     [accessibilityLabel]="label()"
     [accessibilityState]="{ busy: active() }"
