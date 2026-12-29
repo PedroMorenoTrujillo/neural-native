@@ -38,7 +38,7 @@ export class NeuTabPanelComponent {
   selector: 'neu-tabs',
   imports: [View, Text, Pressable, ScrollView],
   template: `<view class="stack"
-    ><scroll-view [horizontal]="true" [showsHorizontalScrollIndicator]="false" keyboardShouldPersistTaps="handled">
+    ><scroll-view [horizontal]="true" [contentContainerStyle]="{ flexGrow: 1 }" [showsHorizontalScrollIndicator]="false" keyboardShouldPersistTaps="handled">
       <view
       class="tabs-header"
       accessibilityRole="tablist"

@@ -38,3 +38,16 @@ test('tab panels retain the ID fallback for legacy value-only providers', async 
   });
   expect(screen.getByRole('tabpanel', { name: 'legacy' })).toBeTruthy();
 });
+
+test('the tab strip grows to fit the viewport without capping wider content at the viewport', async () => {
+  const r = await render(LocalizedTabsHost);
+  r.instance.options.set(Array.from({ length: 8 }, (_, i) => ({ id: String(i), label: 'Tab ' + i })));
+  await settle();
+  const header = screen.getByRole('tab', { name: 'Tab 7' }).parent!;
+  expect(header.props.minWidth).toBeUndefined();
+  expect(header.props.flexGrow).toBe(1);
+  expect(header.parent!.props.flexGrow).toBe(1);
+  expect(header.parent!.parent!.props.horizontal).toBe(true);
+  await userEvent.press(screen.getByRole('tab', { name: 'Tab 7' }));
+  expect(r.instance.value()).toBe('7');
+});
